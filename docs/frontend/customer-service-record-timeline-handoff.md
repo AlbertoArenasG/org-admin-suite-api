@@ -60,7 +60,7 @@ del presenter administrativo.
     {
       "customer_service_record_id": "record-id",
       "service_number": 42,
-      "service_number_display": "0042",
+      "service_number_display": "26-0042",
       "service_type": { "service_type_code": "CALIBRATION", "name": "Calibración" },
       "requested_at": "2026-10-01",
       "customer": { "customer_id": "customer-id", "name": "Cliente" },

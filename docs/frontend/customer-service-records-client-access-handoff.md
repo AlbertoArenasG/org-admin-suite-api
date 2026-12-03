@@ -114,7 +114,8 @@ Cada fila del listado:
 ```json
 {
   "customer_service_record_id": "record-example",
-  "service_number": "0001",
+  "service_number": 1,
+  "service_number_display": "26-0001",
   "service_type": {
     "service_type_code": "CALIBRATION",
     "name": "Calibracion"
@@ -166,7 +167,9 @@ Detalle contiene la misma estructura y agrega `created_at` (timestamp ISO) y
 `customer.users: [{ user_id, name, email }]`, adjuntos activos de los assets y
 las colecciones documentales visibles. Cada adjunto incluye sus URLs de descarga
 y previsualizacion; el contrato exacto esta en el [handoff de adjuntos](customer-service-record-attachments-handoff.md).
-El folio es string con padding minimo de cuatro digitos. Las fechas del
+El folio visible (`service_number_display`) es string con prefijo de dos dígitos
+del año de solicitud al crear y padding mínimo de cuatro dígitos; permanece
+fijo aunque la fecha de solicitud se edite. Las fechas del
 compromiso son date-only o null. Observaciones son string o null. Los nombres de
 Cliente y tipo son snapshots de negocio, no enums traducibles.
 

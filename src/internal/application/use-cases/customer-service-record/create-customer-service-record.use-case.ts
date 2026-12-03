@@ -25,7 +25,10 @@ import {
   ITransactionalExecutor,
   ITransactionalExecutorToken,
 } from '@domain/ports/services/transactional-executor';
-import { normalizeAssets } from './customer-service-record.shared';
+import {
+  customerServiceRecordSequenceKey,
+  normalizeAssets,
+} from './customer-service-record.shared';
 
 @Injectable()
 export class CreateCustomerServiceRecordUseCase {
@@ -48,17 +51,19 @@ export class CreateCustomerServiceRecordUseCase {
       this.inputPreparation.prepareServiceType(input.serviceTypeCode),
       this.inputPreparation.prepareCustomer(input.customer),
     ]);
+    const requestedAt = this.inputPreparation.normalizeDate(
+      input.requestedAt,
+      'requested_at',
+    )!;
     const record = await this.transactionalExecutor.execute(async () => {
       const serviceNumber = await this.sequenceCounterRepository.nextValue(
-        'customer_service_records',
+        customerServiceRecordSequenceKey(requestedAt),
       );
       const entity = new CustomerServiceRecord({
         serviceNumber,
+        serviceNumberYear: Number(requestedAt.slice(0, 4)),
         ...serviceType,
-        requestedAt: this.inputPreparation.normalizeDate(
-          input.requestedAt,
-          'requested_at',
-        )!,
+        requestedAt,
         observations: input.observations?.trim() || null,
         customer,
         assets: normalizeAssets(input.assets),

@@ -25,6 +25,7 @@ export interface FindCustomerServiceRecordTimelineParams {
 export interface CustomerServiceRecordTimelineReadModel {
   id: string;
   serviceNumber: number;
+  serviceNumberDisplay: string;
   serviceTypeCode: string;
   serviceTypeName: string;
   requestedAt: string;

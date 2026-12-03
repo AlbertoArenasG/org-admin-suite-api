@@ -1,7 +1,5 @@
 import { AnyBulkWriteOperation, Collection, Document } from 'mongodb';
 
-import { formatCustomerServiceRecordServiceNumber } from '@domain/entities';
-
 import {
   connectMigrationMongo,
   createMigrationContext,
@@ -14,6 +12,9 @@ import { MongooseMigrationContext } from './shared/mongoose-migration.types';
 const MIGRATION_NAME = 'migrate-customer-service-record-service-number-display';
 const COLLECTION_NAME = 'customer_service_records';
 const DISPLAY_INDEX_NAME = 'service_number_display_1';
+// Historical format retained so this completed migration remains reproducible.
+const formatCustomerServiceRecordServiceNumber = (value: number) =>
+  String(value).padStart(4, '0');
 
 interface HistoricalCustomerServiceRecord extends Document {
   service_number?: unknown;

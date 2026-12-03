@@ -41,7 +41,10 @@ import {
   ITransactionalExecutor,
   ITransactionalExecutorToken,
 } from '@domain/ports/services';
-import { normalizeAssets } from '../customer-service-record/customer-service-record.shared';
+import {
+  customerServiceRecordSequenceKey,
+  normalizeAssets,
+} from '../customer-service-record/customer-service-record.shared';
 
 interface PreparedItem {
   input: ConvertServicePackageRecordDto['records'][number];
@@ -123,7 +126,7 @@ export class ConvertServicePackageRecordUseCase {
       };
       for (const item of prepared) {
         const serviceNumber = await this.sequences.nextValue(
-          'customer_service_records',
+          customerServiceRecordSequenceKey(item.requestedAt),
         );
         const files = photos
           .filter((copy) => copy.equipmentIndex === item.input.equipmentIndex)
@@ -142,6 +145,7 @@ export class ConvertServicePackageRecordUseCase {
           sourceServicePackageRecordId: source.id,
           sourceServiceOrder: source.serviceOrder,
           serviceNumber,
+          serviceNumberYear: Number(item.requestedAt.slice(0, 4)),
           ...item.serviceType,
           requestedAt: item.requestedAt,
           observations: null,

@@ -56,6 +56,7 @@ export class MongooseCustomerServiceRecordClientAccessReadRepositoryImpl
     const fields = [
       'customer_service_record_id',
       'service_number',
+      'service_number_display',
       'service_type_code',
       'service_type_name',
       'requested_at',
@@ -94,6 +95,7 @@ export class MongooseCustomerServiceRecordClientAccessReadRepositoryImpl
       data: documents.map((document) => ({
         id: document.customer_service_record_id,
         serviceNumber: document.service_number,
+        serviceNumberDisplay: document.service_number_display,
         serviceTypeCode: document.service_type_code,
         serviceTypeName: document.service_type_name,
         requestedAt: document.requested_at,
@@ -326,8 +328,11 @@ export class MongooseCustomerServiceRecordClientAccessReadRepositoryImpl
       estimated_customer_delivery_at: 'customer_delivery.estimated_delivery_at',
     };
     const sort: Record<string, 1 | -1> = {};
-    for (const item of params.sorts ?? [])
-      sort[fields[item.field]] = item.direction === 'asc' ? 1 : -1;
+    for (const item of params.sorts ?? []) {
+      const direction = item.direction === 'asc' ? 1 : -1;
+      if (item.field === 'service_number') sort.service_number_year = direction;
+      sort[fields[item.field]] = direction;
+    }
     if (!sort.createdAt) sort.createdAt = -1;
     sort.customer_service_record_id = 1;
     return sort;

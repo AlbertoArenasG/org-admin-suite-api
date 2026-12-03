@@ -5,11 +5,11 @@ export const CUSTOMER_SERVICE_RECORD_SERVICE_NUMBER_DISPLAY_WIDTH = 4;
 
 export function formatCustomerServiceRecordServiceNumber(
   serviceNumber: number,
+  serviceNumberYear: number,
 ): string {
-  return String(serviceNumber).padStart(
-    CUSTOMER_SERVICE_RECORD_SERVICE_NUMBER_DISPLAY_WIDTH,
-    '0',
-  );
+  return `${String(serviceNumberYear % 100).padStart(2, '0')}-${String(
+    serviceNumber,
+  ).padStart(CUSTOMER_SERVICE_RECORD_SERVICE_NUMBER_DISPLAY_WIDTH, '0')}`;
 }
 
 export enum CustomerServiceRecordStatus {
@@ -244,6 +244,8 @@ export interface CustomerServiceRecordProps {
   sourceServicePackageRecordId?: string | null;
   sourceServiceOrder?: string | null;
   serviceNumber: number;
+  serviceNumberYear: number;
+  serviceNumberDisplay?: string;
   serviceTypeCode: string;
   serviceTypeName: string;
   requestedAt: string;
@@ -275,6 +277,12 @@ export class CustomerServiceRecord extends Entity<CustomerServiceRecordProps> {
 
   constructor(props: CustomerServiceRecordProps) {
     props.id = props.id ?? genId();
+    props.serviceNumberDisplay =
+      props.serviceNumberDisplay ??
+      formatCustomerServiceRecordServiceNumber(
+        props.serviceNumber,
+        props.serviceNumberYear,
+      );
     props.sourceServicePackageRecordId =
       props.sourceServicePackageRecordId ?? null;
     props.sourceServiceOrder = props.sourceServiceOrder ?? null;
@@ -330,8 +338,11 @@ export class CustomerServiceRecord extends Entity<CustomerServiceRecordProps> {
   get serviceNumber(): number {
     return this.props.serviceNumber;
   }
+  get serviceNumberYear(): number {
+    return this.props.serviceNumberYear;
+  }
   get serviceNumberDisplay(): string {
-    return formatCustomerServiceRecordServiceNumber(this.serviceNumber);
+    return this.props.serviceNumberDisplay!;
   }
   get serviceTypeCode(): string {
     return this.props.serviceTypeCode;

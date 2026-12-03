@@ -65,6 +65,7 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
     const fields = [
       'customer_service_record_id',
       'service_number',
+      'service_number_display',
       'service_type_code',
       'service_type_name',
       'requested_at',
@@ -114,6 +115,7 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
       data: documents.map((document) => ({
         id: document.customer_service_record_id,
         serviceNumber: document.service_number,
+        serviceNumberDisplay: document.service_number_display,
         serviceTypeCode: document.service_type_code,
         serviceTypeName: document.service_type_name,
         requestedAt: document.requested_at,
@@ -372,9 +374,12 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
       created_at: 'createdAt',
     };
     const result: Record<string, 1 | -1> = {};
-    for (const sort of params.sorts ?? [])
-      result[mapping[sort.field] ?? 'createdAt'] =
-        sort.direction === 'asc' ? 1 : -1;
+    for (const sort of params.sorts ?? []) {
+      const direction = sort.direction === 'asc' ? 1 : -1;
+      if (sort.field === 'service_number')
+        result.service_number_year = direction;
+      result[mapping[sort.field] ?? 'createdAt'] = direction;
+    }
     if (!result.createdAt) result.createdAt = -1;
     return result;
   }

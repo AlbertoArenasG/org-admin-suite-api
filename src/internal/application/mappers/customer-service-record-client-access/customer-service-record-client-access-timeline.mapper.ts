@@ -1,5 +1,4 @@
 import { CustomerServiceRecordClientAccessTimelineViewDto } from '@application/dto';
-import { formatCustomerServiceRecordServiceNumber } from '@domain/entities';
 import { CustomerServiceRecordClientAccessTimelineReadModel } from '@domain/ports/repositories';
 
 export class CustomerServiceRecordClientAccessTimelineMapper {
@@ -9,9 +8,7 @@ export class CustomerServiceRecordClientAccessTimelineMapper {
     return {
       id: record.id,
       serviceNumber: record.serviceNumber,
-      serviceNumberDisplay: formatCustomerServiceRecordServiceNumber(
-        record.serviceNumber,
-      ),
+      serviceNumberDisplay: record.serviceNumberDisplay,
       serviceType: {
         code: record.serviceTypeCode,
         name: record.serviceTypeName,

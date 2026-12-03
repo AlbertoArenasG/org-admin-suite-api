@@ -449,10 +449,10 @@ export class CustomerServiceRecordDocument extends Document {
     type: Number,
     required: true,
     immutable: true,
-    unique: true,
-    index: true,
   })
   service_number: number;
+  @Prop({ type: Number, required: true, immutable: true })
+  service_number_year: number;
   @Prop({
     type: String,
     required: true,
@@ -559,6 +559,10 @@ export class CustomerServiceRecordDocument extends Document {
 
 export const CustomerServiceRecordSchema = SchemaFactory.createForClass(
   CustomerServiceRecordDocument,
+);
+CustomerServiceRecordSchema.index(
+  { service_number_year: 1, service_number: 1 },
+  { unique: true },
 );
 CustomerServiceRecordSchema.index({
   status: 1,

@@ -8,6 +8,10 @@ import {
   InvalidValueExceptionCode,
 } from '@domain/exceptions';
 
+export function customerServiceRecordSequenceKey(requestedAt: string): string {
+  return `customer_service_records:${requestedAt.slice(0, 4)}`;
+}
+
 export function normalizeAssets(
   input: CustomerServiceRecordAssetInputDto[],
 ): CustomerServiceRecordAssetProps[] {
