@@ -2,9 +2,9 @@
 
 - Definition status: completed
 - Implementation ready: yes — el usuario autorizó iniciar el ciclo completo el 2 de diciembre de 2026.
-- Implementation status: completed — código, migración preparada, Postman y handoff; operación de datos pendiente del usuario.
-- Validation status: pending — migración y matriz manual a cargo del usuario.
-- Spec status: in_progress
+- Implementation status: completed — código, migración, Postman y handoff.
+- Validation status: completed — migración verificada y validaciones locales confirmadas por el usuario.
+- Spec status: completed
 
 ## Resultado
 
@@ -28,4 +28,4 @@ La migración debe ejecutarse con la creación de registros detenida antes de po
 4. Lista, detalle, cronogramas, portal, facturación y correos muestran el mismo folio; búsqueda por display encuentra el folio completo; ordenación por folio considera año y número.
 5. Dry run no escribe; apply preserva auditoría y números históricos, incluye borrados lógicos y deja índices y contador verificables. La repetición de apply no modifica datos ya migrados.
 
-Decisiones abiertas: ninguna. La operación de la migración y la validación manual permanecen pendientes del usuario.
+Decisiones abiertas: ninguna. Migración ejecutada y validaciones locales confirmadas por el usuario.
