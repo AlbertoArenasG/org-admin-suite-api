@@ -112,6 +112,9 @@ export class BillingCustomerServiceRecordPresenter {
         ? this.localized('INVOICE_STATUS', result.billing.invoiceStatus)
         : null,
       estimated_payment_at: result.billing.estimatedPaymentAt,
+      issued_at: result.billing.issuedAt,
+      delivered_at: result.billing.deliveredAt,
+      paid_at: result.billing.paidAt,
       billing_notification: {
         status: this.localized(
           'BILLING_NOTIFICATION_STATUS',

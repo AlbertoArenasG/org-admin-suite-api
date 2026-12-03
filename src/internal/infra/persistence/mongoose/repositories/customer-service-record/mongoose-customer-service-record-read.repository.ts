@@ -306,7 +306,30 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
         { 'assets.name': expression },
         { 'assets.identifier': expression },
         { 'assets.brand': expression },
+        { 'assets.model': expression },
+        { 'assets.serial_number': expression },
+        { 'quotation.reference_number': expression },
+        { 'purchase_order.reference_number': expression },
+        { 'invoice.reference_number': expression },
       ];
+    }
+    const textFilters: Array<[string, string | null | undefined]> = [
+      ['service_number_display', params.serviceNumberDisplay],
+      ['assets.name', params.assetName],
+      ['assets.identifier', params.assetIdentifier],
+      ['assets.brand', params.assetBrand],
+      ['assets.model', params.assetModel],
+      ['assets.serial_number', params.assetSerialNumber],
+      ['quotation.reference_number', params.quotationReferenceNumber],
+      ['purchase_order.reference_number', params.purchaseOrderReferenceNumber],
+      ['invoice.reference_number', params.invoiceReferenceNumber],
+    ];
+    for (const [field, value] of textFilters) {
+      if (value?.trim())
+        filter[field] = {
+          $regex: buildAccentInsensitiveRegex(value.trim()),
+          $options: 'i',
+        };
     }
     if (params.operationalStatus)
       filter.operational_status = params.operationalStatus;
@@ -344,6 +367,24 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
       'provider.estimated_return_at',
       params.providerEstimatedReturnAtFrom,
       params.providerEstimatedReturnAtTo,
+    );
+    this.addRange(
+      filter,
+      'provider.delivered_to_provider_at',
+      params.deliveredToProviderAtFrom,
+      params.deliveredToProviderAtTo,
+    );
+    this.addRange(
+      filter,
+      'provider.returned_from_provider_at',
+      params.returnedFromProviderAtFrom,
+      params.returnedFromProviderAtTo,
+    );
+    this.addRange(
+      filter,
+      'customer_delivery.delivered_to_customer_at',
+      params.deliveredToCustomerAtFrom,
+      params.deliveredToCustomerAtTo,
     );
     return filter;
   }

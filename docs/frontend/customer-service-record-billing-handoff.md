@@ -65,15 +65,16 @@ no garantiza entrega en el buzón. `NOT_REQUESTED` también se conserva al pasar
 Los dos listados admiten `page`, `limit` o `items_per_page`; la página inicial es
 1, el límite inicial 10 y el máximo 100. El listado administrativo conserva sus
 filtros y ordenamientos previos y acepta `billing_status` con los tres códigos.
-El listado de facturación acepta `search` y `billing_status` opcional, este
-último solo `SUBMITTED` o `INVOICED`. El backend restringe siempre el listado y
+El listado de facturación acepta `search`, `billing_status` y los filtros
+opcionales descritos en el [handoff de filtros de listados](./customer-service-record-list-filters-handoff.md).
+`billing_status` solo admite `SUBMITTED` o `INVOICED`. El backend restringe siempre el listado y
 el detalle de facturación a registros `ACTIVE` con uno de esos dos estados;
 `NOT_SUBMITTED` y los eliminados no aparecen. Un valor de filtro no permitido
 responde `400`. Un listado sin coincidencias responde `200` con `data: []`.
 
 El orden inicial del listado de facturación es creación descendente, con ID
-técnico ascendente como desempate. La búsqueda cubre consecutivo, tipo de
-servicio, cliente, proveedor y nombre, identificador o marca de equipos.
+técnico ascendente como desempate. Los campos actuales de búsqueda, filtros y
+períodos se documentan en el handoff de filtros de listados.
 Los GET de opciones son locales a cada módulo y devuelven todos sus valores
 permitidos, independientemente de los registros existentes.
 
@@ -92,7 +93,7 @@ El detalle de facturación añade `billing` (`instructions`, `invoice_status`,
 y `invoice.payment_complements`. Cada complemento contiene un ID estable,
 `reference_number` y `files` con las mismas URLs de descarga y previsualización
 que otros adjuntos. La lista de facturación agrega el resumen de estado de
-factura y fecha estimada de pago. El estado de factura es independiente del
+factura y fechas vigentes de emisión, entrega, pago estimado y pago real. El estado de factura es independiente del
 estado de envío a facturación y puede cambiarse manualmente.
 
 Archivar guarda referencia, archivos, complementos, estado y fechas de la

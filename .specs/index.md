@@ -1,5 +1,6 @@
 # Specs Index
 
+- [customer-service-record-list-filters](./2026/2026-12/2026-12-02_2200_customer-service-record-list-filters/00-definition.md) - Completada
 - [customer-service-record-yearly-numbers](./2026/2026-12/2026-12-02_2103_customer-service-record-yearly-numbers/00-definition.md) - Completada; código, documentación, migración y validación local confirmados
 - [customer-service-record-client-access-timeline](./2026/2026-11/2026-11-24_1336_customer-service-record-client-access-timeline/00-definition.md) - Completada
 - [service-package-record-conversion](./2026/2026-11/2026-11-11_2000_service-package-record-conversion/00-definition.md) - Completada; código, documentación, migración, seed y validación manual cerrados

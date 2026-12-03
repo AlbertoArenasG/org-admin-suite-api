@@ -2664,10 +2664,125 @@
                   "key": "billing_status",
                   "value": "SUBMITTED",
                   "disabled": true
+                },
+                {
+                  "key": "service_number_display",
+                  "value": "26-0001",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_name",
+                  "value": "Multímetro",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_identifier",
+                  "value": "EQ-01",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_brand",
+                  "value": "Fluke",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_model",
+                  "value": "87V",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_serial_number",
+                  "value": "12345",
+                  "disabled": true
+                },
+                {
+                  "key": "quotation_reference_number",
+                  "value": "COT-01",
+                  "disabled": true
+                },
+                {
+                  "key": "purchase_order_reference_number",
+                  "value": "OC-01",
+                  "disabled": true
+                },
+                {
+                  "key": "invoice_reference_number",
+                  "value": "FAC-01",
+                  "disabled": true
+                },
+                {
+                  "key": "requested_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "requested_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "received_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "received_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "estimated_customer_delivery_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "estimated_customer_delivery_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "provider_estimated_return_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "provider_estimated_return_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_provider_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_provider_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "returned_from_provider_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "returned_from_provider_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_customer_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_customer_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
                 }
               ]
             },
-            "description": "Requiere customer_service_records.READ. Activa sort[] para comprobar que el orden explicito prevalece sobre sort_strategy. billing_status opcional: NOT_SUBMITTED, SUBMITTED o INVOICED. Filas incluyen billing_status y billing_notification."
+            "description": "Requiere customer_service_records.READ. Activa sort[] para comprobar que el orden explicito prevalece sobre sort_strategy. billing_status opcional: NOT_SUBMITTED, SUBMITTED o INVOICED. Filas incluyen billing_status y billing_notification. Filtros opcionales adicionales y periodos _from/_to documentados en docs/frontend/customer-service-record-list-filters-handoff.md. Las referencias buscan solo documentos vigentes; fechas ISO YYYY-MM-DD. Sin token 401; sin READ 403; filtro invalido 400."
           },
           "response": []
         },
@@ -3286,10 +3401,185 @@
                   "key": "billing_status",
                   "value": "SUBMITTED",
                   "disabled": true
+                },
+                {
+                  "key": "service_number_display",
+                  "value": "26-0001",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_name",
+                  "value": "Multímetro",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_identifier",
+                  "value": "EQ-01",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_brand",
+                  "value": "Fluke",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_model",
+                  "value": "87V",
+                  "disabled": true
+                },
+                {
+                  "key": "asset_serial_number",
+                  "value": "12345",
+                  "disabled": true
+                },
+                {
+                  "key": "quotation_reference_number",
+                  "value": "COT-01",
+                  "disabled": true
+                },
+                {
+                  "key": "purchase_order_reference_number",
+                  "value": "OC-01",
+                  "disabled": true
+                },
+                {
+                  "key": "invoice_reference_number",
+                  "value": "FAC-01",
+                  "disabled": true
+                },
+                {
+                  "key": "operational_status",
+                  "value": "PENDING",
+                  "disabled": true
+                },
+                {
+                  "key": "service_type_code",
+                  "value": "CALIBRATION",
+                  "disabled": true
+                },
+                {
+                  "key": "customer_id",
+                  "value": "{{CUSTOMER_ID}}",
+                  "disabled": true
+                },
+                {
+                  "key": "customer_user_id",
+                  "value": "{{CUSTOMER_USER_ID}}",
+                  "disabled": true
+                },
+                {
+                  "key": "requested_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "requested_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "received_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "received_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "estimated_customer_delivery_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "estimated_customer_delivery_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "provider_estimated_return_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "provider_estimated_return_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_provider_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_provider_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "returned_from_provider_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "returned_from_provider_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_customer_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "delivered_to_customer_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_issued_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_issued_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_delivered_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_delivered_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_estimated_payment_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_estimated_payment_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_paid_at_from",
+                  "value": "2026-11-01",
+                  "disabled": true
+                },
+                {
+                  "key": "billing_paid_at_to",
+                  "value": "2026-11-30",
+                  "disabled": true
                 }
               ]
             },
-            "description": "Requiere billing_customer_service_records:READ. Paginación por defecto 1/10, máximo 100; billing_status opcional SUBMITTED o INVOICED; NOT_SUBMITTED devuelve 400."
+            "description": "Requiere billing_customer_service_records:READ. Paginación por defecto 1/10, máximo 100; billing_status opcional SUBMITTED o INVOICED; NOT_SUBMITTED devuelve 400. Filtros opcionales adicionales y periodos _from/_to documentados en docs/frontend/customer-service-record-list-filters-handoff.md. Las referencias buscan solo documentos vigentes; fechas ISO YYYY-MM-DD. Sin token 401; sin READ 403; filtro invalido 400."
           },
           "response": [
             {

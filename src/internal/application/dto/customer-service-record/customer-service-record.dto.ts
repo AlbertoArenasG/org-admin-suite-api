@@ -195,6 +195,15 @@ export interface DeleteCustomerServiceRecordDto {
 
 export interface GetCustomerServiceRecordsDto extends PaginationParamsDto {
   search: string | null;
+  serviceNumberDisplay: string | null;
+  assetName: string | null;
+  assetIdentifier: string | null;
+  assetBrand: string | null;
+  assetModel: string | null;
+  assetSerialNumber: string | null;
+  quotationReferenceNumber: string | null;
+  purchaseOrderReferenceNumber: string | null;
+  invoiceReferenceNumber: string | null;
   billingStatus: CustomerServiceRecordBillingStatus | null;
   operationalStatus: CustomerServiceRecordOperationalStatus | null;
   serviceTypeCode: string | null;
@@ -210,6 +219,12 @@ export interface GetCustomerServiceRecordsDto extends PaginationParamsDto {
   estimatedCustomerDeliveryAtTo: string | null;
   providerEstimatedReturnAtFrom: string | null;
   providerEstimatedReturnAtTo: string | null;
+  deliveredToProviderAtFrom: string | null;
+  deliveredToProviderAtTo: string | null;
+  returnedFromProviderAtFrom: string | null;
+  returnedFromProviderAtTo: string | null;
+  deliveredToCustomerAtFrom: string | null;
+  deliveredToCustomerAtTo: string | null;
   sortStrategy: CustomerServiceRecordSortStrategy | null;
   sorts: Array<{
     field:

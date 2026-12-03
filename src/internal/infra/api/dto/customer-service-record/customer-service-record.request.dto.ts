@@ -527,6 +527,15 @@ export class GetCustomerServiceRecordsRequestDto extends PaginationRequestDto {
   @IsIn(CUSTOMER_SERVICE_RECORD_SORT_STRATEGIES)
   sort_strategy?: CustomerServiceRecordSortStrategy;
   @IsOptional() @IsString() search?: string;
+  @IsOptional() @IsString() service_number_display?: string;
+  @IsOptional() @IsString() asset_name?: string;
+  @IsOptional() @IsString() asset_identifier?: string;
+  @IsOptional() @IsString() asset_brand?: string;
+  @IsOptional() @IsString() asset_model?: string;
+  @IsOptional() @IsString() asset_serial_number?: string;
+  @IsOptional() @IsString() quotation_reference_number?: string;
+  @IsOptional() @IsString() purchase_order_reference_number?: string;
+  @IsOptional() @IsString() invoice_reference_number?: string;
   @IsOptional()
   @IsEnum(CustomerServiceRecordOperationalStatus)
   operational_status?: CustomerServiceRecordOperationalStatus;
@@ -556,12 +565,40 @@ export class GetCustomerServiceRecordsRequestDto extends PaginationRequestDto {
   @IsOptional()
   @Matches(/^\d{4}-\d{2}-\d{2}$/)
   provider_estimated_return_at_to?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  delivered_to_provider_at_from?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  delivered_to_provider_at_to?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  returned_from_provider_at_from?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  returned_from_provider_at_to?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  delivered_to_customer_at_from?: string;
+  @IsOptional()
+  @Matches(/^\d{4}-\d{2}-\d{2}$/)
+  delivered_to_customer_at_to?: string;
 
   toDomain(): GetCustomerServiceRecordsDto {
     return {
       page: this.getPage(),
       perPage: this.getPerPage(),
       search: this.search ?? null,
+      serviceNumberDisplay: this.service_number_display ?? null,
+      assetName: this.asset_name ?? null,
+      assetIdentifier: this.asset_identifier ?? null,
+      assetBrand: this.asset_brand ?? null,
+      assetModel: this.asset_model ?? null,
+      assetSerialNumber: this.asset_serial_number ?? null,
+      quotationReferenceNumber: this.quotation_reference_number ?? null,
+      purchaseOrderReferenceNumber:
+        this.purchase_order_reference_number ?? null,
+      invoiceReferenceNumber: this.invoice_reference_number ?? null,
       billingStatus: this.billing_status ?? null,
       operationalStatus: this.operational_status ?? null,
       serviceTypeCode: this.service_type_code ?? null,
@@ -581,6 +618,12 @@ export class GetCustomerServiceRecordsRequestDto extends PaginationRequestDto {
       providerEstimatedReturnAtFrom:
         this.provider_estimated_return_at_from ?? null,
       providerEstimatedReturnAtTo: this.provider_estimated_return_at_to ?? null,
+      deliveredToProviderAtFrom: this.delivered_to_provider_at_from ?? null,
+      deliveredToProviderAtTo: this.delivered_to_provider_at_to ?? null,
+      returnedFromProviderAtFrom: this.returned_from_provider_at_from ?? null,
+      returnedFromProviderAtTo: this.returned_from_provider_at_to ?? null,
+      deliveredToCustomerAtFrom: this.delivered_to_customer_at_from ?? null,
+      deliveredToCustomerAtTo: this.delivered_to_customer_at_to ?? null,
       sortStrategy: this.sort_strategy ?? null,
       sorts:
         this.sort?.map((item) => ({
