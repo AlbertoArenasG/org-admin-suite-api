@@ -57,6 +57,7 @@ import {
 } from '@infra/cqrs/queries';
 import { SuccessMessageService } from '@infra/i18n/services/success-message.service';
 import { CustomerServiceRecordXlsxService } from '@infra/reports/customer-service-record-xlsx.service';
+import { customerServiceRecordReportFilename } from '@infra/reports/customer-service-record-report-filename';
 @Controller('v1/customer-service-records')
 export class CustomerServiceRecordController {
   constructor(
@@ -109,7 +110,10 @@ export class CustomerServiceRecordController {
     const items = await this.queryBus.execute(
       ExportCustomerServiceRecordsQuery.create(query.toDomain()),
     );
-    const filename = `registros-servicio-${params.reportKind}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    const filename = customerServiceRecordReportFilename(
+      params.reportKind,
+      'administration',
+    );
     response.set({
       'Content-Type':
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

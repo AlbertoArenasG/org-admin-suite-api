@@ -37,6 +37,7 @@ import { SuccessMessageService } from '@infra/i18n/services/success-message.serv
 import { CustomerServiceRecordReportKindRequestDto } from '@infra/api/dto/customer-service-record';
 import { ExportBillingCustomerServiceRecordsQuery } from '@infra/cqrs/queries/customer-service-record-billing';
 import { CustomerServiceRecordXlsxService } from '@infra/reports/customer-service-record-xlsx.service';
+import { customerServiceRecordReportFilename } from '@infra/reports/customer-service-record-report-filename';
 
 @Controller('v1/billing/customer-service-records')
 export class BillingCustomerServiceRecordController {
@@ -76,7 +77,10 @@ export class BillingCustomerServiceRecordController {
         params.reportKind === 'receivables',
       ),
     );
-    const filename = `facturacion-registros-servicio-${params.reportKind}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    const filename = customerServiceRecordReportFilename(
+      params.reportKind,
+      'billing',
+    );
     response.set({
       'Content-Type':
         'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',

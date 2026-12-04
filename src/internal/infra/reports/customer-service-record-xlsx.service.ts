@@ -40,13 +40,31 @@ export class CustomerServiceRecordXlsxService {
       key: column.header,
       width: column.width,
     }));
-    sheet.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
-    sheet.getRow(1).fill = {
+    const header = sheet.getRow(1);
+    header.height = 34;
+    header.font = {
+      name: 'Aptos',
+      size: 11,
+      bold: true,
+      color: { argb: 'FFFFFFFF' },
+    };
+    header.alignment = {
+      vertical: 'middle',
+      horizontal: 'left',
+      wrapText: true,
+      indent: 1,
+    };
+    header.fill = {
       type: 'pattern',
       pattern: 'solid',
       fgColor: { argb: 'FF28345A' },
     };
-    sheet.getRow(1).commit();
+    header.eachCell((cell) => {
+      cell.border = {
+        bottom: { style: 'medium', color: { argb: 'FF14A3A3' } },
+      };
+    });
+    header.commit();
     for await (const item of items) {
       if (stream.destroyed) break;
       const row = sheet.addRow(

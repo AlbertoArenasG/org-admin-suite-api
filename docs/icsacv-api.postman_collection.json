@@ -3679,7 +3679,7 @@
                 },
                 {
                   "key": "Content-Disposition",
-                  "value": "attachment; filename=\"reporte.xlsx\""
+                  "value": "attachment; filename=\"servicios-AAAA-MM-DD.xlsx\""
                 }
               ],
               "cookie": [],
@@ -4530,7 +4530,7 @@
                 },
                 {
                   "key": "Content-Disposition",
-                  "value": "attachment; filename=\"reporte.xlsx\""
+                  "value": "attachment; filename=\"cuentas-por-cobrar-AAAA-MM-DD.xlsx\""
                 }
               ],
               "cookie": [],
@@ -7030,7 +7030,7 @@
                 },
                 {
                   "key": "Content-Disposition",
-                  "value": "attachment; filename=\"reporte.xlsx\""
+                  "value": "attachment; filename=\"servicios-facturacion-AAAA-MM-DD.xlsx\""
                 }
               ],
               "cookie": [],
@@ -8161,7 +8161,7 @@
                 },
                 {
                   "key": "Content-Disposition",
-                  "value": "attachment; filename=\"reporte.xlsx\""
+                  "value": "attachment; filename=\"cuentas-por-cobrar-facturacion-AAAA-MM-DD.xlsx\""
                 }
               ],
               "cookie": [],
