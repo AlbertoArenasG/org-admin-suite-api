@@ -22,3 +22,4 @@ export * from './customer-service-record-service-type';
 export * from './customer-service-record';
 export * from './customer-service-record-billing';
 export * from './customer-service-record-client-access';
+export * from './customer-service-record-report-item.dto';

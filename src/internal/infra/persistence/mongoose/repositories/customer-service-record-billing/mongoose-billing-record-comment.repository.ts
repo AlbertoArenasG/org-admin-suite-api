@@ -15,6 +15,27 @@ export class MongooseBillingRecordCommentRepositoryImpl
     private readonly model: Model<BillingRecordCommentDocument>,
     private readonly transactions: MongooseTransactionContext,
   ) {}
+  async findAllForRecordIds(
+    recordIds: string[],
+  ): Promise<BillingRecordComment[]> {
+    if (recordIds.length === 0) return [];
+    const documents = await this.model
+      .find({ record_id: { $in: recordIds } })
+      .sort({ created_at: 1, comment_id: 1 })
+      .session(this.transactions.getSession() ?? null)
+      .lean()
+      .exec();
+    return documents.map((document) => ({
+      id: document.comment_id,
+      recordId: document.record_id,
+      text: document.text,
+      visibility: document.visibility,
+      createdAt: document.created_at,
+      updatedAt: document.updated_at,
+      createdBy: document.created_by,
+      updatedBy: document.updated_by,
+    }));
+  }
   async create(comment: BillingRecordComment): Promise<BillingRecordComment> {
     await new this.model({
       comment_id: comment.id,

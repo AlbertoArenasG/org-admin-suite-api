@@ -5,12 +5,14 @@ import {
   GetCustomerServiceRecordsResultDto,
   GetCustomerServiceRecordTimelineDto,
   GetCustomerServiceRecordTimelineResultDto,
+  CustomerServiceRecordReportItemDto,
 } from '@application/dto';
 import {
   GetCustomerServiceRecordByIdUseCase,
   GetCustomerServiceRecordBillingStatusOptionsUseCase,
   GetCustomerServiceRecordsUseCase,
   GetCustomerServiceRecordTimelineUseCase,
+  ExportCustomerServiceRecordsUseCase,
 } from '@application/use-cases';
 import { BaseQueryHandler } from '@infra/cqrs/base-query.handler';
 
@@ -46,6 +48,28 @@ export class GetCustomerServiceRecordsQuery {
   private constructor(public readonly payload: GetCustomerServiceRecordsDto) {}
   static create(payload: GetCustomerServiceRecordsDto) {
     return new GetCustomerServiceRecordsQuery(payload);
+  }
+}
+export class ExportCustomerServiceRecordsQuery {
+  private constructor(public readonly payload: GetCustomerServiceRecordsDto) {}
+  static create(payload: GetCustomerServiceRecordsDto) {
+    return new ExportCustomerServiceRecordsQuery(payload);
+  }
+}
+
+@QueryHandler(ExportCustomerServiceRecordsQuery)
+export class ExportCustomerServiceRecordsHandler
+  extends BaseQueryHandler<
+    ExportCustomerServiceRecordsQuery,
+    AsyncIterable<CustomerServiceRecordReportItemDto>
+  >
+  implements IQueryHandler<ExportCustomerServiceRecordsQuery>
+{
+  constructor(private readonly useCase: ExportCustomerServiceRecordsUseCase) {
+    super();
+  }
+  async execute(query: ExportCustomerServiceRecordsQuery) {
+    return this.run(query, async () => this.useCase.execute(query.payload));
   }
 }
 export class GetCustomerServiceRecordBillingStatusOptionsQuery {

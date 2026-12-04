@@ -59,7 +59,9 @@ export class MongooseBillingCustomerServiceRecordReadRepositoryImpl
     CustomerServiceRecordBillingStatus.INVOICED,
   ];
 
-  async findAll(params: FindBillingCustomerServiceRecordsParams) {
+  private buildFilter(
+    params: FindBillingCustomerServiceRecordsParams,
+  ): Record<string, unknown> {
     const filter: Record<string, unknown> = {
       status: CustomerServiceRecordStatus.ACTIVE,
       billing_status:
@@ -168,6 +170,29 @@ export class MongooseBillingCustomerServiceRecordReadRepositoryImpl
           ...(to ? { $lte: to } : {}),
         };
     }
+    return filter;
+  }
+
+  async *streamForExport(
+    params: FindBillingCustomerServiceRecordsParams,
+  ): AsyncIterable<CustomerServiceRecord> {
+    const cursor = this.customerServiceRecordModel
+      .find(this.buildFilter(params))
+      .sort({ createdAt: -1, customer_service_record_id: 1 })
+      .session(this.transactionContext.getSession() ?? null)
+      .cursor();
+    try {
+      for await (const document of cursor) {
+        const record = this.toDomain(document);
+        if (record) yield record;
+      }
+    } finally {
+      await cursor.close();
+    }
+  }
+
+  async findAll(params: FindBillingCustomerServiceRecordsParams) {
+    const filter = this.buildFilter(params);
     const [documents, total] = await Promise.all([
       this.customerServiceRecordModel
         .find(filter)

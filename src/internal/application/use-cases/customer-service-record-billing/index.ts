@@ -15,3 +15,4 @@ export * from './get-billing-customer-service-record-archive-by-id.use-case';
 export * from './create-billing-customer-service-record-comment.use-case';
 export * from './get-billing-customer-service-record-comments.use-case';
 export * from './refresh-billing-customer-service-record-overdue.use-case';
+export * from './export-billing-customer-service-records.use-case';

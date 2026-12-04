@@ -1,0 +1,11 @@
+# Análisis
+
+`2026.xlsx` tiene una hoja, 21 columnas, 705 filas de datos y ninguna fórmula ni total. Sus columnas en orden son: Registro, Cliente, Contacto, Estatus de servicio, Columna12, Tipo de servicio, Fecha de salida, Fecha estimada de entrega, Fecha de entrega real, Equipo, ID Equipo, Marca, Modelo, Serie, Cotización, Orden de compra, Factura, Estatus de factura, Fecha de pago factura, Proveedor y Observaciones. «Columna12» difiere del estado en 140 filas y no debe interpretarse sin definición.
+
+`Ejemplo pago facturas- Cuentas por cobrar.xlsx` tiene una hoja y una sola fila de ejemplo. Sus columnas son: Número, Fecha, Fecha entrega, Cliente, Planta, Contacto, Tipo de servicio, Equipo, Clave, Monto, IVA, Total, Orden de compra, Estatus, Fecha estimada de pago, Fecha de pago o cancelación, Complemento de pago, Fecha de envío por correo-e LLC, Cancelaciones en Edicom, Nota de crédito y Observaciones. Las únicas fórmulas son `Monto * 0.16`, `Monto + IVA` y `Fecha entrega + 120`; no hay totales. No se reproducen porque no existe monto y la aplicación ya conserva plazo y pago estimado propios.
+
+El modelo `CustomerServiceRecord` contiene folio visible, cliente y contactos, estado operativo, tipo, fechas de proveedor y entrega, equipo, referencias vigentes, estado y fechas de factura, complementos y observaciones. No contiene planta, monto, IVA, total, fecha de envío LLC, cancelaciones Edicom ni nota de crédito; se omiten esas columnas. Una factura archivada es un registro separado y no participa. El modelo admite varios equipos/contactos y varios complementos, de modo que el contrato debe definir cómo representarlos en una celda sin multiplicar filas del registro.
+
+Los listados actuales están paginados. Administración filtra ACTIVE; facturación ACTIVE y SUBMITTED/INVOICED. Las consultas de exportación deben reutilizar los mismos filtros, sin copiar su semántica en un endpoint nuevo ni depender de `page`/`per_page`. El resultado binario XLSX es una excepción al envelope JSON `ApiResponseBuilder`, igual que el endpoint de descarga de archivos.
+
+Riesgos: fuga de datos si se omite el guard o el filtro de facturación; archivos grandes si se cargan todos los registros en memoria; fórmulas inyectadas desde texto de usuarios; diferencias entre filtros de tabla y exportación.

@@ -24,6 +24,23 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
   extends MongooseCustomerServiceRecordBaseRepository
   implements ICustomerServiceRecordReadRepository
 {
+  async *streamForExport(
+    params: FindCustomerServiceRecordsParams,
+  ): AsyncIterable<CustomerServiceRecord> {
+    const cursor = this.customerServiceRecordModel
+      .find(this.buildFilter(params))
+      .sort({ createdAt: -1, customer_service_record_id: 1 })
+      .session(this.transactionContext.getSession() ?? null)
+      .cursor();
+    try {
+      for await (const document of cursor) {
+        const record = this.toDomain(document);
+        if (record) yield record;
+      }
+    } finally {
+      await cursor.close();
+    }
+  }
   async findTimeline(params: FindCustomerServiceRecordTimelineParams): Promise<{
     data: CustomerServiceRecordTimelineReadModel[];
     total: number;

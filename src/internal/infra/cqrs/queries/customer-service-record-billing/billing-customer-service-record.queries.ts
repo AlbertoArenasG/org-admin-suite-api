@@ -11,6 +11,44 @@ import {
   GetBillingCustomerServiceRecordInvoiceStatusOptionsUseCase,
 } from '@application/use-cases/customer-service-record-billing';
 import { BaseQueryHandler } from '@infra/cqrs/base-query.handler';
+import { CustomerServiceRecordReportItemDto } from '@application/dto';
+import { ExportBillingCustomerServiceRecordsUseCase } from '@application/use-cases/customer-service-record-billing';
+
+export class ExportBillingCustomerServiceRecordsQuery {
+  private constructor(
+    public readonly payload: GetBillingCustomerServiceRecordsDto,
+    public readonly includeComments: boolean,
+  ) {}
+  static create(
+    payload: GetBillingCustomerServiceRecordsDto,
+    includeComments: boolean,
+  ) {
+    return new ExportBillingCustomerServiceRecordsQuery(
+      payload,
+      includeComments,
+    );
+  }
+}
+
+@QueryHandler(ExportBillingCustomerServiceRecordsQuery)
+export class ExportBillingCustomerServiceRecordsHandler
+  extends BaseQueryHandler<
+    ExportBillingCustomerServiceRecordsQuery,
+    AsyncIterable<CustomerServiceRecordReportItemDto>
+  >
+  implements IQueryHandler<ExportBillingCustomerServiceRecordsQuery>
+{
+  constructor(
+    private readonly useCase: ExportBillingCustomerServiceRecordsUseCase,
+  ) {
+    super();
+  }
+  async execute(query: ExportBillingCustomerServiceRecordsQuery) {
+    return this.run(query, async () =>
+      this.useCase.execute(query.payload, query.includeComments),
+    );
+  }
+}
 
 export class GetBillingCustomerServiceRecordsQuery {
   private constructor(

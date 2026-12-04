@@ -118,6 +118,9 @@ export interface FindOperationalCustomerServiceRecordsParams {
 }
 
 export interface ICustomerServiceRecordReadRepository {
+  streamForExport(
+    params: FindCustomerServiceRecordsParams,
+  ): AsyncIterable<CustomerServiceRecord>;
   findTimeline(
     params: FindCustomerServiceRecordTimelineParams,
   ): Promise<{ data: CustomerServiceRecordTimelineReadModel[]; total: number }>;

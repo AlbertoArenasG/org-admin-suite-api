@@ -7,9 +7,12 @@ import {
   Patch,
   Put,
   Query,
+  Res,
+  StreamableFile,
   UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { Response } from 'express';
 import { AuthenticatedUserContextDto } from '@application/dto';
 import { CurrentUser, RequirePermission } from '@src/common/decorators';
 import {
@@ -31,6 +34,9 @@ import {
   GetBillingCustomerServiceRecordInvoiceStatusOptionsQuery,
 } from '@infra/cqrs/queries/customer-service-record-billing';
 import { SuccessMessageService } from '@infra/i18n/services/success-message.service';
+import { CustomerServiceRecordReportKindRequestDto } from '@infra/api/dto/customer-service-record';
+import { ExportBillingCustomerServiceRecordsQuery } from '@infra/cqrs/queries/customer-service-record-billing';
+import { CustomerServiceRecordXlsxService } from '@infra/reports/customer-service-record-xlsx.service';
 
 @Controller('v1/billing/customer-service-records')
 export class BillingCustomerServiceRecordController {
@@ -39,6 +45,7 @@ export class BillingCustomerServiceRecordController {
     private readonly queryBus: QueryBus,
     private readonly presenter: BillingCustomerServiceRecordPresenter,
     private readonly successMsgService: SuccessMessageService,
+    private readonly xlsxService: CustomerServiceRecordXlsxService,
   ) {}
 
   @Get()
@@ -54,6 +61,31 @@ export class BillingCustomerServiceRecordController {
       .withPagination(result.page, result.perPage, result.total)
       .withStatus(HttpStatus.OK)
       .build();
+  }
+  @Get('exports/:reportKind')
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('billing_customer_service_records', 'READ')
+  async exportReport(
+    @Param() params: CustomerServiceRecordReportKindRequestDto,
+    @Query() query: GetBillingCustomerServiceRecordsRequestDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const items = await this.queryBus.execute(
+      ExportBillingCustomerServiceRecordsQuery.create(
+        query.toDomain(),
+        params.reportKind === 'receivables',
+      ),
+    );
+    const filename = `facturacion-registros-servicio-${params.reportKind}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    response.set({
+      'Content-Type':
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'no-store',
+    });
+    return new StreamableFile(
+      this.xlsxService.create(params.reportKind, items),
+    );
   }
 
   @Get('billing-statuses/options')

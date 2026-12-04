@@ -50,6 +50,9 @@ export interface FindBillingCustomerServiceRecordsParams {
 }
 
 export interface IBillingCustomerServiceRecordReadRepository {
+  streamForExport(
+    params: FindBillingCustomerServiceRecordsParams,
+  ): AsyncIterable<CustomerServiceRecord>;
   findOverdueCandidates(params: {
     today: string;
     after?: { createdAt: Date; recordId: string };

@@ -10,9 +10,12 @@ import {
   Post,
   Put,
   Query,
+  Res,
+  StreamableFile,
   UseGuards,
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
+import { Response } from 'express';
 import {
   AuthenticatedUserContextDto,
   CustomerServiceRecordDocumentType,
@@ -21,6 +24,7 @@ import { CurrentUser, RequirePermission } from '@src/common/decorators';
 import {
   CreateCustomerServiceRecordRequestDto,
   GetCustomerServiceRecordsRequestDto,
+  CustomerServiceRecordReportKindRequestDto,
   GetCustomerServiceRecordTimelineRequestDto,
   UpdateCustomerServiceRecordAssetRequestDto,
   UpdateCustomerServiceRecordBillingStatusRequestDto,
@@ -48,9 +52,11 @@ import {
   GetCustomerServiceRecordByIdQuery,
   GetCustomerServiceRecordBillingStatusOptionsQuery,
   GetCustomerServiceRecordsQuery,
+  ExportCustomerServiceRecordsQuery,
   GetCustomerServiceRecordTimelineQuery,
 } from '@infra/cqrs/queries';
 import { SuccessMessageService } from '@infra/i18n/services/success-message.service';
+import { CustomerServiceRecordXlsxService } from '@infra/reports/customer-service-record-xlsx.service';
 @Controller('v1/customer-service-records')
 export class CustomerServiceRecordController {
   constructor(
@@ -58,6 +64,7 @@ export class CustomerServiceRecordController {
     private readonly queryBus: QueryBus,
     private readonly presenter: CustomerServiceRecordPresenter,
     private readonly successMsgService: SuccessMessageService,
+    private readonly xlsxService: CustomerServiceRecordXlsxService,
   ) {}
   @Post()
   @UseGuards(JwtAuthGuard, PermissionsGuard)
@@ -90,6 +97,28 @@ export class CustomerServiceRecordController {
       .withPagination(result.page, result.perPage, result.total)
       .withStatus(HttpStatus.OK)
       .build();
+  }
+  @Get('exports/:reportKind')
+  @UseGuards(JwtAuthGuard, PermissionsGuard)
+  @RequirePermission('customer_service_records', 'READ')
+  async exportReport(
+    @Param() params: CustomerServiceRecordReportKindRequestDto,
+    @Query() query: GetCustomerServiceRecordsRequestDto,
+    @Res({ passthrough: true }) response: Response,
+  ) {
+    const items = await this.queryBus.execute(
+      ExportCustomerServiceRecordsQuery.create(query.toDomain()),
+    );
+    const filename = `registros-servicio-${params.reportKind}-${new Date().toISOString().slice(0, 10)}.xlsx`;
+    response.set({
+      'Content-Type':
+        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      'Content-Disposition': `attachment; filename="${filename}"`,
+      'Cache-Control': 'no-store',
+    });
+    return new StreamableFile(
+      this.xlsxService.create(params.reportKind, items),
+    );
   }
   @Get('timeline')
   @UseGuards(JwtAuthGuard, PermissionsGuard)
