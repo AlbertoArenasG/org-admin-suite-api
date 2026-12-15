@@ -94,6 +94,8 @@
     "SERVICE_PACKAGE_RECORD": "Service package record not found",
     "CUSTOMER_SERVICE_RECORD_SERVICE_TYPE": "Service type not found",
     "CUSTOMER_SERVICE_RECORD": "Customer service record not found",
-    "BILLING_RECORD_ARCHIVE": "Archived invoice not found"
+    "BILLING_RECORD_ARCHIVE": "Archived invoice not found",
+    "IN_APP_CHANNEL": "Channel not found",
+    "IN_APP_NOTIFICATION": "Notification not found"
   }
 }

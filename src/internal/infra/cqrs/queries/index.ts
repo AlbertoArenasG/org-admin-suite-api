@@ -3,6 +3,7 @@ export * from './user-registration-invitation/get-user-registration-invitation.q
 export * from './user-registration-invitation/get-application-user-registration-invitations.query';
 export * from './user-registration-invitation/get-application-user-registration-invitation-by-id.query';
 export * from './user/get-users.query';
+export * from './user/get-user-options.query';
 export * from './user/get-user-by-id.query';
 export * from './file';
 export * from './service-entry';

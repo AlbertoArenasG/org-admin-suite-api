@@ -24,3 +24,4 @@ export * from './customer-service-record';
 export * from './customer-service-record-billing';
 export * from './customer-service-record-service-type';
 export * from './sequence-counter';
+export * from './in-app-channel';

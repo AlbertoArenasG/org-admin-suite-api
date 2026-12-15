@@ -13,16 +13,21 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 
-import { CurrentUser, RequirePermission } from '@src/common/decorators';
+import {
+  CurrentUser,
+  RequirePermission,
+  RequireAuxiliaryCapability,
+} from '@src/common/decorators';
 import { ApiResponseBuilder } from '@infra/api/responses/api-response.builder';
 import {
   CreateUserRequestDto,
   GetUsersRequestDto,
+  GetUserOptionsRequestDto,
   UpdateMyProfileRequestDto,
   UpdateUserPasswordRequestDto,
   UpdateUserRequestDto,
 } from '@infra/api/dto/user';
-import { UserPresenter } from '@infra/api/presenters/user';
+import { UserLookupPresenter, UserPresenter } from '@infra/api/presenters/user';
 import { RolePresenter } from '@infra/api/presenters/role';
 import {
   CreateUserAndNotifyCommandAdapter,
@@ -35,9 +40,14 @@ import {
   GetUserByIdQuery,
   GetAssignableRolesQuery,
   GetUsersQuery,
+  GetUserOptionsQuery,
 } from '@infra/cqrs/queries';
 import { SuccessMessageService } from '@infra/i18n/services/success-message.service';
-import { JwtAuthGuard, PermissionsGuard } from '@infra/api/guards';
+import {
+  AuxiliaryCapabilitiesGuard,
+  JwtAuthGuard,
+  PermissionsGuard,
+} from '@infra/api/guards';
 import { AuthenticatedUserContextDto } from '@application/dto';
 
 @Controller('v1/users')
@@ -46,6 +56,7 @@ export class UserController {
     private readonly commandBus: CommandBus,
     private readonly queryBus: QueryBus,
     private readonly presenter: UserPresenter,
+    private readonly lookupPresenter: UserLookupPresenter,
     private readonly rolePresenter: RolePresenter,
     private readonly successMsgService: SuccessMessageService,
   ) {}
@@ -124,6 +135,28 @@ export class UserController {
     return ApiResponseBuilder.create()
       .withSuccessMessage(this.successMsgService.getMsg('DEFAULT'))
       .withData(data)
+      .withStatus(HttpStatus.OK)
+      .build();
+  }
+
+  @Get('options')
+  @UseGuards(JwtAuthGuard, AuxiliaryCapabilitiesGuard)
+  @RequireAuxiliaryCapability('users', 'read_options')
+  @HttpCode(HttpStatus.OK)
+  async options(
+    @CurrentUser() currentUser: AuthenticatedUserContextDto,
+    @Query() query: GetUserOptionsRequestDto,
+  ) {
+    const result = await this.queryBus.execute(
+      GetUserOptionsQuery.create({
+        ...query.toDomain(),
+        actorSystemRole: currentUser.systemRole,
+      }),
+    );
+    return ApiResponseBuilder.create()
+      .withSuccessMessage(this.successMsgService.getMsg('DEFAULT'))
+      .withData(this.lookupPresenter.toCollectionResponse(result.items))
+      .withPagination(result.page, result.perPage, result.total)
       .withStatus(HttpStatus.OK)
       .build();
   }

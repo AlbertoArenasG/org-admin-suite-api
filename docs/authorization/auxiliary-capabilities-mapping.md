@@ -78,6 +78,8 @@ Cuando una vista ya autorizada requiere un lookup reutilizable, backend garantiz
 
 | Capability module | Capability | Endpoint protegido | Propósito |
 | --- | --- | --- | --- |
+| `USERS` | `READ_OPTIONS` | `GET /v1/users/options` | Seleccionar usuarios activos internos o externos con búsqueda y filtros combinables por cliente y personal interno. |
+| `IN_APP_EVENT_TYPES` | `READ_OPTIONS` | `GET /v1/in-app-event-types/options` | Consultar el catálogo de tipos de evento en código, inicialmente vacío. |
 | `CONTACTS` | `SEARCH` | `GET /v1/contacts/search` | Buscar contactos activos para selección reutilizable. |
 | `CUSTOMERS` | `READ_OPTIONS` | `GET /v1/customers/options` | Obtener clientes activos resumidos para selección reutilizable. |
 | `ROLES` | `READ_OPTIONS` | `GET /v1/roles/options` | Obtener roles asignables para flujos reutilizables de usuarios. |
@@ -93,6 +95,7 @@ La derivación depende del módulo directo del rol, no de una operación especí
 
 | Módulo directo | Capabilities derivadas |
 | --- | --- |
+| `IN_APP_CHANNELS` | `USERS/READ_OPTIONS`, `IN_APP_EVENT_TYPES/READ_OPTIONS` |
 | `RECIPIENT_GROUPS` | `CONTACTS/SEARCH`, `COMMUNICATION_CHANNELS/READ_OPTIONS` |
 | `INTERNAL_ASSET_MAINTENANCE_RECORDS` | `EXPIRATION_STATUS_POLICIES/READ_OPTIONS`, `EXPIRATION_NOTIFICATION_POLICIES/READ_OPTIONS` |
 | `USER_REGISTRATION_INVITATIONS` | `CUSTOMERS/READ_OPTIONS`, `ROLES/READ_OPTIONS` |

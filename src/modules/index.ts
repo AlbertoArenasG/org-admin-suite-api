@@ -8,3 +8,4 @@ export * from './global-mongoose-repositories.module';
 export * from './global-mongoose.module';
 export * from './global-notification.module';
 export * from './global-file-storage.module';
+export * from './in-app-channels.module';

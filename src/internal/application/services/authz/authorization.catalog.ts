@@ -1,6 +1,18 @@
 import { AuthorizationOperationCode } from './authorization-operations.catalog';
 
 export const AUTHORIZATION_CATALOG = {
+  IN_APP_CHANNELS: {
+    code: 'IN_APP_CHANNELS',
+    nameKey: 'AUTHORIZATION.MODULE.IN_APP_CHANNELS',
+    operations: [
+      'CREATE',
+      'UPDATE',
+      'ARCHIVE',
+      'DELETE',
+      'VIEW_ALL',
+      'VIEW_ARCHIVED',
+    ],
+  },
   USERS: {
     code: 'USERS',
     nameKey: 'AUTHORIZATION.MODULE.USERS',

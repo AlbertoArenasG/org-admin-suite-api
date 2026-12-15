@@ -7,6 +7,7 @@ import {
   GetCustomerServiceRecordClientAccessServiceTypeOptionsHandler,
 } from '@infra/cqrs/queries/customer-service-record-client-access';
 import { CqrsModule } from '@nestjs/cqrs';
+import { GetInAppEventTypeOptionsHandler } from '@infra/cqrs/queries/in-app-channel/get-in-app-event-type-options.query';
 
 import {
   AuthenticateUserHandler,
@@ -90,6 +91,7 @@ import {
   GetUserByIdHandler,
   GetUserRegistrationInvitationHandler,
   GetUsersHandler,
+  GetUserOptionsHandler,
   GetFileByIdHandler,
   DownloadFileHandler,
   GetAssignableRolesHandler,
@@ -157,6 +159,7 @@ import {
 } from '@infra/cqrs/queries';
 
 const providers = [
+  GetInAppEventTypeOptionsHandler,
   GetCustomerServiceRecordClientAccessListHandler,
   GetCustomerServiceRecordClientAccessTimelineHandler,
   GetCustomerServiceRecordClientAccessByIdHandler,
@@ -173,6 +176,7 @@ const providers = [
   GetMyPermissionsHandler,
   GetUserRegistrationInvitationHandler,
   GetUsersHandler,
+  GetUserOptionsHandler,
   GetUserByIdHandler,
   UpdateUserHandler,
   UpdateUserPasswordHandler,

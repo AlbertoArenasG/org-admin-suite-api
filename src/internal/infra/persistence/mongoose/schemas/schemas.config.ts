@@ -2,6 +2,18 @@ import * as schemas from './index';
 
 export const configSchemas = [
   {
+    name: schemas.InAppChannelDocument.name,
+    schema: schemas.InAppChannelSchema,
+  },
+  {
+    name: schemas.InAppChannelEntryDocument.name,
+    schema: schemas.InAppChannelEntrySchema,
+  },
+  {
+    name: schemas.InAppNotificationDocument.name,
+    schema: schemas.InAppNotificationSchema,
+  },
+  {
     name: schemas.UserDocument.name,
     schema: schemas.UserSchema,
   },

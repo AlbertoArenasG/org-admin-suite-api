@@ -195,6 +195,7 @@
   },
   "AUTHORIZATION": {
     "MODULE": {
+      "IN_APP_CHANNELS": "In-app channels",
       "USERS": "Users",
       "ROLES": "Roles",
       "CUSTOMERS": "Customers",
@@ -213,6 +214,9 @@
       "BILLING_CUSTOMER_SERVICE_RECORDS": "Customer service record billing"
     },
     "OPERATION": {
+      "ARCHIVE": "Archive and reactivate",
+      "VIEW_ALL": "View all active channels",
+      "VIEW_ARCHIVED": "View archived channels",
       "CREATE": "Create",
       "READ": "Read",
       "UPDATE": "Edit",

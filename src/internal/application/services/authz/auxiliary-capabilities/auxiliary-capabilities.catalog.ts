@@ -3,6 +3,18 @@ import { AuxiliaryCapabilityCatalogEntry } from './auxiliary-capabilities.types'
 export const AUXILIARY_CAPABILITIES_CATALOG: AuxiliaryCapabilityCatalogEntry[] =
   [
     {
+      module: 'USERS',
+      capability: 'READ_OPTIONS',
+      description:
+        'Permite seleccionar usuarios activos en módulos consumidores.',
+    },
+    {
+      module: 'IN_APP_EVENT_TYPES',
+      capability: 'READ_OPTIONS',
+      description:
+        'Permite consultar los tipos de evento disponibles para canales.',
+    },
+    {
       module: 'CONTACTS',
       capability: 'SEARCH',
       description:

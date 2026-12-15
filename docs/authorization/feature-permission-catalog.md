@@ -1,5 +1,11 @@
 # Catalogo De Features Y Permisos
 
+## Canales dentro de la aplicación
+
+`IN_APP_CHANNELS` tiene `CREATE`, `UPDATE`, `ARCHIVE`, `DELETE`, `VIEW_ALL` y `VIEW_ARCHIVED`. Crear o administrar canales requiere el permiso directo correspondiente. `VIEW_ALL` permite consultar los canales activos; `VIEW_ARCHIVED`, los archivados. La lectura ordinaria de un canal activo se autoriza por JWT y membresía, sin permiso `READ`. Quien crea un canal no se vuelve miembro automáticamente. Los permisos administrativos de lectura no generan notificaciones personales.
+
+Las capacidades auxiliares `USERS/READ_OPTIONS` e `IN_APP_EVENT_TYPES/READ_OPTIONS` se derivan de `IN_APP_CHANNELS`. El catálogo de eventos inicia vacío y vive en código. El buzón personal de notificaciones no requiere permiso de módulo; se limita a las entradas visibles por membresía actual. Las rutas se documentan en [in-app-channels-handoff.md](/Users/alberto/projects/icsacv/org-admin-suite-api/docs/frontend/in-app-channels-handoff.md:1).
+
 ## Proposito
 
 Este documento define el catalogo vivo de features existentes de la API y su relacion con:

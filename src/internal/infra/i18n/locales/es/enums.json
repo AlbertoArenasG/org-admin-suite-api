@@ -195,6 +195,7 @@
   },
   "AUTHORIZATION": {
     "MODULE": {
+      "IN_APP_CHANNELS": "Canales dentro de la aplicación",
       "USERS": "Usuarios",
       "ROLES": "Roles",
       "CUSTOMERS": "Clientes",
@@ -213,6 +214,9 @@
       "BILLING_CUSTOMER_SERVICE_RECORDS": "Facturación de registros de servicio a clientes"
     },
     "OPERATION": {
+      "ARCHIVE": "Archivar y reactivar",
+      "VIEW_ALL": "Ver todos los canales activos",
+      "VIEW_ARCHIVED": "Ver canales archivados",
       "CREATE": "Crear",
       "READ": "Leer",
       "UPDATE": "Editar",

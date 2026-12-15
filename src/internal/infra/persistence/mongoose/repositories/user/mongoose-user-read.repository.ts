@@ -218,6 +218,61 @@ export class MongooseUserReadRepositoryImpl
     return { data: documents.map((document) => this.toDomain(document)) };
   }
 
+  async findActiveOptions(params: {
+    search: string | null;
+    customerId: string | null;
+    isInternalStaff: boolean | null;
+    page: number;
+    perPage: number;
+    actorSystemRole: SystemRole;
+  }): Promise<FindUsersResult> {
+    if (params.customerId) {
+      return this.findUsersByRelationship({
+        filter: {
+          status: UserStatus.ACTIVE,
+          system_role: SystemRole.USER,
+          ...(params.isInternalStaff === null
+            ? {}
+            : { is_internal_staff: params.isInternalStaff }),
+          ...this.buildSearchFilter(params.search),
+        },
+        customerId: params.customerId,
+        relationshipExists: true,
+        sortCriteria: { lastname: 1, name: 1, createdAt: 1 },
+        skip: (params.page - 1) * params.perPage,
+        perPage: params.perPage,
+      });
+    }
+
+    const filter = {
+      status: UserStatus.ACTIVE,
+      ...(params.actorSystemRole === SystemRole.MASTER_ADMIN
+        ? {}
+        : { system_role: { $ne: SystemRole.MASTER_ADMIN } }),
+      ...(params.isInternalStaff === null
+        ? {}
+        : { is_internal_staff: params.isInternalStaff }),
+      ...this.buildSearchFilter(params.search),
+    };
+    const [documents, total] = await Promise.all([
+      this.userModel
+        .find(filter)
+        .sort({ lastname: 1, name: 1, createdAt: 1 })
+        .skip((params.page - 1) * params.perPage)
+        .limit(params.perPage)
+        .session(this.transactionContext.getSession() ?? null)
+        .exec(),
+      this.userModel
+        .countDocuments(filter)
+        .session(this.transactionContext.getSession() ?? null)
+        .exec(),
+    ]);
+    return {
+      data: documents.map((document) => this.toDomain(document)),
+      total,
+    };
+  }
+
   private async findUsersByRelationship({
     filter,
     customerId,

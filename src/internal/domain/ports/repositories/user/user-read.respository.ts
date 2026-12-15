@@ -54,6 +54,14 @@ export interface IUserReadRepository {
     customerId: string,
     search: string | null,
   ): Promise<{ data: User[] }>;
+  findActiveOptions(params: {
+    search: string | null;
+    customerId: string | null;
+    isInternalStaff: boolean | null;
+    page: number;
+    perPage: number;
+    actorSystemRole: SystemRole;
+  }): Promise<FindUsersResult>;
   countByRoleId(roleId: string): Promise<number>;
 }
 

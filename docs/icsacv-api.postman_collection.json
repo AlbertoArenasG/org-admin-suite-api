@@ -10681,6 +10681,71 @@
               "body": "{\n    \"success\": true,\n    \"success_message\": \"La solicitud se ha procesado correctamente\",\n    \"status_code\": 200,\n    \"data\": [\n        {\n            \"role_id\": \"ADMIN_DEFAULT\",\n            \"role_code\": \"ADMIN_DEFAULT\",\n            \"role_name\": \"Administrador\",\n            \"role_scope\": \"ADMIN\",\n            \"is_system\": true,\n            \"is_default\": true\n        },\n        {\n            \"role_id\": \"CUSTOM_USER_ROLE_ID\",\n            \"role_code\": \"CUSTOM_USER_ROLE_ID\",\n            \"role_name\": \"Rol operativo\",\n            \"role_scope\": \"USER\",\n            \"is_system\": false,\n            \"is_default\": false\n        }\n    ]\n}"
             }
           ]
+        },
+        {
+          "name": "Get User Options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/users/options?search=ana&customer_id={{CUSTOMER_ID}}&is_internal_staff=false&page=1&limit=10",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "users",
+                "options"
+              ],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "ana"
+                },
+                {
+                  "key": "customer_id",
+                  "value": "{{CUSTOMER_ID}}"
+                },
+                {
+                  "key": "is_internal_staff",
+                  "value": "false"
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "10"
+                }
+              ]
+            },
+            "description": "USERS/READ_OPTIONS auxiliar derivada. Los filtros se combinan; sin customer_id permite usuarios internos y externos activos. Respuesta paginada."
+          },
+          "response": [
+            {
+              "name": "success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"status_code\": 200,\n  \"data\": [\n    {\n      \"id\": \"USER_ID\",\n      \"name\": \"Ana\",\n      \"lastname\": \"Lopez\",\n      \"full_name\": \"Ana Lopez\",\n      \"email\": \"ana@example.com\"\n    }\n  ]\n}"
+            }
+          ]
         }
       ]
     },
@@ -18512,6 +18577,529 @@
                 "communication-channels"
               ]
             }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "In-App Event Types",
+      "item": [
+        {
+          "name": "Get In-App Event Type Options",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-event-types/options",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-event-types",
+                "options"
+              ]
+            },
+            "description": "IN_APP_EVENT_TYPES/READ_OPTIONS auxiliar derivada. Catálogo en código, inicialmente vacío."
+          },
+          "response": [
+            {
+              "name": "success",
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [],
+              "cookie": [],
+              "body": "{\n  \"success\": true,\n  \"status_code\": 200,\n  \"data\": []\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "In-App Channels",
+      "item": [
+        {
+          "name": "Create Channel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels"
+              ]
+            },
+            "description": "IN_APP_CHANNELS/CREATE. El creador no se agrega automáticamente.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Facturación\",\n  \"description\": null,\n  \"event_types\": [],\n  \"member_user_ids\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List My Channels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels?page=1&limit=20",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "JWT; canales activos de membresía vigente."
+          },
+          "response": []
+        },
+        {
+          "name": "List All Active Channels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/all?page=1&limit=20",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "all"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "IN_APP_CHANNELS/VIEW_ALL."
+          },
+          "response": []
+        },
+        {
+          "name": "List Archived Channels",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/archived?page=1&limit=20",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "archived"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "IN_APP_CHANNELS/VIEW_ARCHIVED."
+          },
+          "response": []
+        },
+        {
+          "name": "Get Unread Counts",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/unread-counts",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "unread-counts"
+              ]
+            },
+            "description": "JWT; solo entradas visibles en canales activos de los que es miembro."
+          },
+          "response": []
+        },
+        {
+          "name": "List Channel Entries",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}/entries?page=1&limit=20",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}",
+                "entries"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "JWT + membresía, VIEW_ALL o VIEW_ARCHIVED según estado."
+          },
+          "response": []
+        },
+        {
+          "name": "Update Channel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}"
+              ]
+            },
+            "description": "IN_APP_CHANNELS/UPDATE. member_user_ids reemplaza la lista.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Facturación\",\n  \"member_user_ids\": []\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Archive Channel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}/archive",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}",
+                "archive"
+              ]
+            },
+            "description": "IN_APP_CHANNELS/ARCHIVE."
+          },
+          "response": []
+        },
+        {
+          "name": "Reactivate Channel",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}/reactivate",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}",
+                "reactivate"
+              ]
+            },
+            "description": "IN_APP_CHANNELS/ARCHIVE."
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Channel",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}"
+              ]
+            },
+            "description": "IN_APP_CHANNELS/DELETE; soft delete."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "In-App Notifications",
+      "item": [
+        {
+          "name": "List My Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-notifications?page=1&limit=20",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-notifications"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "JWT; solo ocurrencias visibles por membresía actual."
+          },
+          "response": []
+        },
+        {
+          "name": "Mark Notification Read",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-notifications/{{IN_APP_NOTIFICATION_ID}}/read",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-notifications",
+                "{{IN_APP_NOTIFICATION_ID}}",
+                "read"
+              ]
+            },
+            "description": "JWT; marca la ocurrencia para todos los canales visibles."
           },
           "response": []
         }

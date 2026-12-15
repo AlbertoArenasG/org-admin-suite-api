@@ -1,5 +1,7 @@
 # Specs Index
 
+- [in-app-channels](./2026/2026-12/2026-12-15_1340_in-app-channels/00-definition.md) - Completada; backend, seed de roles y validación manual de su alcance confirmados
+
 - [customer-service-record-xlsx-reports](./2026/2026-12/2026-12-03_1645_customer-service-record-xlsx-reports/00-definition.md) - Completada; backend XLSX y validación manual confirmada por el usuario
 - [customer-service-record-list-filters](./2026/2026-12/2026-12-02_2200_customer-service-record-list-filters/00-definition.md) - Completada
 - [customer-service-record-yearly-numbers](./2026/2026-12/2026-12-02_2103_customer-service-record-yearly-numbers/00-definition.md) - Completada; código, documentación, migración y validación local confirmados

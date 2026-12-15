@@ -3,6 +3,13 @@ import { AuxiliaryCapabilityDerivationRule } from './auxiliary-capabilities.type
 export const AUXILIARY_CAPABILITIES_DERIVATION_CATALOG: AuxiliaryCapabilityDerivationRule[] =
   [
     {
+      consumerModule: 'IN_APP_CHANNELS',
+      auxiliaryCapabilities: [
+        { module: 'USERS', capability: 'READ_OPTIONS' },
+        { module: 'IN_APP_EVENT_TYPES', capability: 'READ_OPTIONS' },
+      ],
+    },
+    {
       consumerModule: 'RECIPIENT_GROUPS',
       auxiliaryCapabilities: [
         {
