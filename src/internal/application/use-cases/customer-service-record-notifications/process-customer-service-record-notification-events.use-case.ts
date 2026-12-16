@@ -134,18 +134,33 @@ export class ProcessCustomerServiceRecordNotificationEventsUseCase {
           rule.sourceRuleId,
           event.triggerDate,
         ].join(':');
+        const statusMaterialization =
+          input.commitment === 'CUSTOMER_DELIVERY'
+            ? input.record.customerDelivery.statusMaterialization
+            : input.record.provider?.statusMaterialization;
+        const serviceNumber = input.record.serviceNumberDisplay;
         const published = await this.publisher.publish({
           occurrenceId,
           eventType,
           content:
             input.commitment === 'CUSTOMER_DELIVERY'
-              ? `Servicio ${input.record.serviceNumberDisplay}: aviso de entrega al cliente (${event.triggerDate}).`
-              : `Servicio ${input.record.serviceNumberDisplay}: aviso de retorno del proveedor (${event.triggerDate}).`,
+              ? `Servicio ${serviceNumber}: aviso de entrega al cliente (${event.triggerDate}).`
+              : `Servicio ${serviceNumber}: aviso de retorno del proveedor (${event.triggerDate}).`,
+          formattedContent: `**Folio:** \`${serviceNumber}\`  \n**Fecha del aviso:** ${event.triggerDate}`,
           origin: { type: 'CUSTOMER_SERVICE_RECORD', id: input.record.id },
           metadata: {
             commitment: input.commitment,
             source_rule_id: rule.sourceRuleId,
             trigger_date: event.triggerDate,
+            ...(statusMaterialization
+              ? {
+                  follow_up_status: {
+                    code: statusMaterialization.code,
+                    label: statusMaterialization.label,
+                    color_hex: statusMaterialization.colorHex,
+                  },
+                }
+              : {}),
           },
         });
         if (published.entryIds.length === 0) continue;
