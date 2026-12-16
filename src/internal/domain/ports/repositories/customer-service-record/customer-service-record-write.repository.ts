@@ -20,6 +20,17 @@ export interface UpdateCustomerServiceRecordMaterializationsParams {
 }
 
 export interface ICustomerServiceRecordWriteRepository {
+  markNotificationTriggerEvent(input: {
+    recordId: string;
+    commitment: 'CUSTOMER_DELIVERY' | 'PROVIDER_RETURN';
+    ruleId: string;
+    triggerDate: string;
+    triggeredAt: Date;
+  }): Promise<boolean>;
+  refreshNotificationNextTriggerDate(
+    recordId: string,
+    commitment: 'CUSTOMER_DELIVERY' | 'PROVIDER_RETURN',
+  ): Promise<void>;
   create(
     record: CustomerServiceRecord,
   ): Promise<{ data: CustomerServiceRecord | null }>;

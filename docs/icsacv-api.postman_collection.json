@@ -18546,6 +18546,86 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Process Customer Service Record Notifications (initial batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{INTERNAL_JOBS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/v1/internal-jobs/customer-service-records/notifications/process",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "internal-jobs",
+                "customer-service-records",
+                "notifications",
+                "process"
+              ]
+            },
+            "description": "Procesa avisos materializados vencidos hasta hoy (Ciudad de México). Lotes de 100; repetir con next_cursor hasta null. Publica entradas en canales configurados."
+          },
+          "response": []
+        },
+        {
+          "name": "Process Customer Service Record Notifications (next batch)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{INTERNAL_JOBS_TOKEN}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cursor\": \"{{INTERNAL_JOB_CURSOR}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{HOST}}/v1/internal-jobs/customer-service-records/notifications/process",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "internal-jobs",
+                "customer-service-records",
+                "notifications",
+                "process"
+              ]
+            },
+            "description": "Procesa avisos materializados vencidos hasta hoy (Ciudad de México). Lotes de 100; repetir con next_cursor hasta null. Publica entradas en canales configurados."
+          },
+          "response": []
         }
       ]
     },
@@ -18614,7 +18694,7 @@
                 "options"
               ]
             },
-            "description": "IN_APP_EVENT_TYPES/READ_OPTIONS auxiliar derivada. Catálogo en código, inicialmente vacío."
+            "description": "IN_APP_EVENT_TYPES/READ_OPTIONS auxiliar derivada. Catálogo en código: avisos de entrega al cliente y retorno del proveedor."
           },
           "response": [
             {
@@ -18624,7 +18704,7 @@
               "_postman_previewlanguage": "json",
               "header": [],
               "cookie": [],
-              "body": "{\n  \"success\": true,\n  \"status_code\": 200,\n  \"data\": []\n}"
+              "body": "{\n  \"success\": true,\n  \"status_code\": 200,\n  \"data\": [\n    {\n      \"code\": \"CUSTOMER_SERVICE_RECORD_CUSTOMER_DELIVERY_DUE\",\n      \"name_key\": \"IN_APP_EVENT_TYPE.CUSTOMER_SERVICE_RECORD_CUSTOMER_DELIVERY_DUE\"\n    },\n    {\n      \"code\": \"CUSTOMER_SERVICE_RECORD_PROVIDER_RETURN_DUE\",\n      \"name_key\": \"IN_APP_EVENT_TYPE.CUSTOMER_SERVICE_RECORD_PROVIDER_RETURN_DUE\"\n    }\n  ]\n}"
             }
           ]
         }
@@ -18661,10 +18741,10 @@
                 "in-app-channels"
               ]
             },
-            "description": "IN_APP_CHANNELS/CREATE. El creador no se agrega automáticamente.",
+            "description": "IN_APP_CHANNELS/CREATE. El creador no se agrega automáticamente. notifications_enabled es opcional y por defecto false.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Facturación\",\n  \"description\": null,\n  \"event_types\": [],\n  \"member_user_ids\": []\n}",
+              "raw": "{\n  \"name\": \"Facturación\",\n  \"description\": null,\n  \"event_types\": [],\n  \"member_user_ids\": [],\n  \"notifications_enabled\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -18831,7 +18911,7 @@
                 "unread-counts"
               ]
             },
-            "description": "JWT; solo entradas visibles en canales activos de los que es miembro."
+            "description": "Conteos por usuario y canal a partir de entradas visibles. Independientes de la lectura de la campanita."
           },
           "response": []
         },
@@ -18875,7 +18955,37 @@
                 }
               ]
             },
-            "description": "JWT + membresía, VIEW_ALL o VIEW_ARCHIVED según estado."
+            "description": "JWT + membresía, VIEW_ALL o VIEW_ARCHIVED según estado. read_at corresponde a la lectura personal del canal. Este GET no marca entradas como leídas."
+          },
+          "response": []
+        },
+        {
+          "name": "Read Channel",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}/read",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}",
+                "read"
+              ]
+            },
+            "description": "JWT y membresía de canal activo. Marca todas las entradas actuales del canal como leídas para el usuario y reconoce avisos de sus ocurrencias. No altera otros canales."
           },
           "response": []
         },
@@ -18908,10 +19018,10 @@
                 "{{IN_APP_CHANNEL_ID}}"
               ]
             },
-            "description": "IN_APP_CHANNELS/UPDATE. member_user_ids reemplaza la lista.",
+            "description": "IN_APP_CHANNELS/UPDATE. member_user_ids reemplaza la lista. notifications_enabled es opcional; omitirlo conserva el valor actual.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Facturación\",\n  \"member_user_ids\": []\n}",
+              "raw": "{\n  \"name\": \"Facturación\",\n  \"member_user_ids\": [],\n  \"notifications_enabled\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -19099,7 +19209,7 @@
                 "read"
               ]
             },
-            "description": "JWT; marca la ocurrencia para todos los canales visibles."
+            "description": "Marca solo el aviso de la campanita. No modifica los pendientes de canales."
           },
           "response": []
         }

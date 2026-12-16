@@ -282,14 +282,34 @@ export class MongooseCustomerServiceRecordReadRepositoryImpl
       filter[`${prefix}.status_policy_id`] = params.statusPolicyId;
     if (params.notificationPolicyId)
       filter[`${prefix}.notification_policy_id`] = params.notificationPolicyId;
-    if (params.after) {
+    if (params.notificationDueThrough) {
       filter.$or = [
+        {
+          'customer_delivery.notification_materialization.next_trigger_date': {
+            $lte: params.notificationDueThrough,
+          },
+        },
+        {
+          'provider.notification_materialization.next_trigger_date': {
+            $lte: params.notificationDueThrough,
+          },
+        },
+      ];
+    }
+    if (params.after) {
+      const afterFilter = [
         { createdAt: { $gt: params.after.createdAt } },
         {
           createdAt: params.after.createdAt,
           customer_service_record_id: { $gt: params.after.recordId },
         },
       ];
+      if (params.notificationDueThrough) {
+        filter.$and = [{ $or: filter.$or }, { $or: afterFilter }];
+        delete filter.$or;
+      } else {
+        filter.$or = afterFilter;
+      }
     }
     const documents = await this.customerServiceRecordModel
       .find(filter)

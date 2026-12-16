@@ -4,6 +4,7 @@ import { CreateInAppChannelUseCase } from '@application/use-cases/in-app-channel
 import { UpdateInAppChannelUseCase } from '@application/use-cases/in-app-channel/update-in-app-channel.use-case';
 import { ChangeInAppChannelStatusUseCase } from '@application/use-cases/in-app-channel/change-in-app-channel-status.use-case';
 import { ReadInAppNotificationUseCase } from '@application/use-cases/in-app-channel/read-in-app-notification.use-case';
+import { ReadInAppChannelUseCase } from '@application/use-cases/in-app-channel/read-in-app-channel.use-case';
 import { InAppChannelStatus } from '@domain/entities/in-app-channel';
 import { BaseCommandHandler } from '@infra/cqrs/base-command.handler';
 
@@ -83,6 +84,30 @@ export class ReadInAppNotificationCommand {
     public readonly notificationId: string,
     public readonly actor: AuthenticatedUserContextDto,
   ) {}
+}
+
+export class ReadInAppChannelCommand {
+  constructor(
+    public readonly channelId: string,
+    public readonly actor: AuthenticatedUserContextDto,
+  ) {}
+}
+@CommandHandler(ReadInAppChannelCommand)
+export class ReadInAppChannelHandler
+  extends BaseCommandHandler<
+    ReadInAppChannelCommand,
+    Awaited<ReturnType<ReadInAppChannelUseCase['execute']>>
+  >
+  implements ICommandHandler<ReadInAppChannelCommand>
+{
+  constructor(private readonly useCase: ReadInAppChannelUseCase) {
+    super();
+  }
+  execute(command: ReadInAppChannelCommand) {
+    return this.run(command, () =>
+      this.useCase.execute(command.channelId, command.actor),
+    );
+  }
 }
 @CommandHandler(ReadInAppNotificationCommand)
 export class ReadInAppNotificationHandler

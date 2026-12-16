@@ -4,8 +4,8 @@ import { InAppChannelAccessService } from '@application/services/in-app-channel/
 import {
   IInAppChannelEntryRepository,
   IInAppChannelEntryRepositoryToken,
-  IInAppNotificationRepository,
-  IInAppNotificationRepositoryToken,
+  IInAppChannelReadRepository,
+  IInAppChannelReadRepositoryToken,
 } from '@domain/ports/repositories/in-app-channel';
 
 @Injectable()
@@ -14,8 +14,8 @@ export class ListInAppEntriesUseCase {
     private readonly access: InAppChannelAccessService,
     @Inject(IInAppChannelEntryRepositoryToken)
     private readonly entries: IInAppChannelEntryRepository,
-    @Inject(IInAppNotificationRepositoryToken)
-    private readonly notifications: IInAppNotificationRepository,
+    @Inject(IInAppChannelReadRepositoryToken)
+    private readonly reads: IInAppChannelReadRepository,
   ) {}
   async execute(input: {
     channelId: string;
@@ -23,7 +23,7 @@ export class ListInAppEntriesUseCase {
     page: number;
     perPage: number;
   }) {
-    const { visibleFrom } = await this.access.readable(
+    const { channel, visibleFrom } = await this.access.readable(
       input.channelId,
       input.actor,
     );
@@ -33,17 +33,20 @@ export class ListInAppEntriesUseCase {
       page: input.page,
       perPage: input.perPage,
     });
-    const personal = await this.notifications.findByOccurrences(
-      input.actor.userId,
-      result.items.map((item) => item.occurrenceId),
-    );
-    const byOccurrence = new Map(
-      personal.map((item) => [item.occurrenceId, item]),
-    );
+    const member = channel.member(input.actor.userId);
+    const readAt = member
+      ? await this.reads.findReadAt(input.actor.userId, input.channelId)
+      : null;
     return {
       items: result.items.map((entry) => ({
         entry,
-        readAt: byOccurrence.get(entry.occurrenceId)?.readAt ?? null,
+        readAt:
+          readAt &&
+          member &&
+          entry.createdAt >= member.visibleFrom &&
+          entry.createdAt <= readAt
+            ? readAt
+            : null,
       })),
       total: result.total,
       page: input.page,

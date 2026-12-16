@@ -14,20 +14,24 @@ import { ListInAppChannelsUseCase } from '@application/use-cases/in-app-channel/
 import { ListInAppEntriesUseCase } from '@application/use-cases/in-app-channel/list-in-app-entries.use-case';
 import { ListInAppNotificationsUseCase } from '@application/use-cases/in-app-channel/list-in-app-notifications.use-case';
 import { ReadInAppNotificationUseCase } from '@application/use-cases/in-app-channel/read-in-app-notification.use-case';
+import { ReadInAppChannelUseCase } from '@application/use-cases/in-app-channel/read-in-app-channel.use-case';
 import { GetInAppUnreadCountsUseCase } from '@application/use-cases/in-app-channel/get-in-app-unread-counts.use-case';
 import {
   IInAppChannelRepositoryToken,
   IInAppChannelEntryRepositoryToken,
   IInAppNotificationRepositoryToken,
+  IInAppChannelReadRepositoryToken,
 } from '@domain/ports/repositories/in-app-channel';
 import { MongooseInAppChannelRepository } from '@infra/persistence/mongoose/repositories/in-app-channel/mongoose-in-app-channel.repository';
 import { MongooseInAppChannelEntryRepository } from '@infra/persistence/mongoose/repositories/in-app-channel/mongoose-in-app-channel-entry.repository';
 import { MongooseInAppNotificationRepository } from '@infra/persistence/mongoose/repositories/in-app-channel/mongoose-in-app-notification.repository';
+import { MongooseInAppChannelReadRepository } from '@infra/persistence/mongoose/repositories/in-app-channel/mongoose-in-app-channel-read.repository';
 import {
   CreateInAppChannelHandler,
   UpdateInAppChannelHandler,
   ChangeInAppChannelStatusHandler,
   ReadInAppNotificationHandler,
+  ReadInAppChannelHandler,
 } from '@infra/cqrs/commands/in-app-channel/in-app-channel.commands';
 import {
   ListInAppChannelsHandler,
@@ -52,6 +56,10 @@ import {
       provide: IInAppNotificationRepositoryToken,
       useClass: MongooseInAppNotificationRepository,
     },
+    {
+      provide: IInAppChannelReadRepositoryToken,
+      useClass: MongooseInAppChannelReadRepository,
+    },
     InAppChannelAccessService,
     InAppChannelInputService,
     PublishInAppEntryService,
@@ -62,6 +70,7 @@ import {
     ListInAppEntriesUseCase,
     ListInAppNotificationsUseCase,
     ReadInAppNotificationUseCase,
+    ReadInAppChannelUseCase,
     GetInAppUnreadCountsUseCase,
     CreateInAppChannelHandler,
     UpdateInAppChannelHandler,
@@ -70,6 +79,7 @@ import {
     ListInAppEntriesHandler,
     ListInAppNotificationsHandler,
     ReadInAppNotificationHandler,
+    ReadInAppChannelHandler,
     GetInAppUnreadCountsHandler,
     InAppChannelAccessGuard,
     InAppChannelPresenter,

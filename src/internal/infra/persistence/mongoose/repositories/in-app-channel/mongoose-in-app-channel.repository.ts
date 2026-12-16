@@ -21,6 +21,7 @@ export class MongooseInAppChannelRepository implements IInAppChannelRepository {
       name: doc.name,
       description: doc.description ?? null,
       eventTypes: doc.event_types ?? [],
+      notificationsEnabled: doc.notifications_enabled ?? false,
       members: (doc.members ?? []).map((member) => ({
         userId: member.user_id,
         visibleFrom: member.visible_from,
@@ -39,6 +40,7 @@ export class MongooseInAppChannelRepository implements IInAppChannelRepository {
       name: channel.name,
       description: channel.description,
       event_types: channel.eventTypes,
+      notifications_enabled: channel.notificationsEnabled,
       members: channel.members.map((member) => ({
         user_id: member.userId,
         visible_from: member.visibleFrom,
@@ -64,6 +66,7 @@ export class MongooseInAppChannelRepository implements IInAppChannelRepository {
             name: channel.name,
             description: channel.description,
             event_types: channel.eventTypes,
+            notifications_enabled: channel.notificationsEnabled,
             members: channel.members.map((member) => ({
               user_id: member.userId,
               visible_from: member.visibleFrom,

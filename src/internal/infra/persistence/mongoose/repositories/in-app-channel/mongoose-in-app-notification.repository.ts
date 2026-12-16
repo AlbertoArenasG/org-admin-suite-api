@@ -75,17 +75,6 @@ export class MongooseInAppNotificationRepository
     return doc ? this.toDomain(doc) : null;
   }
 
-  async findByOccurrences(
-    userId: string,
-    occurrenceIds: string[],
-  ): Promise<InAppNotification[]> {
-    if (occurrenceIds.length === 0) return [];
-    const docs = await this.model
-      .find({ user_id: userId, occurrence_id: { $in: occurrenceIds } })
-      .exec();
-    return docs.map((doc) => this.toDomain(doc));
-  }
-
   private visibilityPipeline(userId: string): PipelineStage[] {
     return [
       { $match: { user_id: userId } },
@@ -206,25 +195,51 @@ export class MongooseInAppNotificationRepository
     return this.findById(notificationId);
   }
 
-  async unreadCounts(
+  async markReadForChannel(
     userId: string,
-  ): Promise<Array<{ channelId: string; count: number }>> {
+    channelId: string,
+    visibleFrom: Date,
+    readThroughAt: Date,
+  ): Promise<void> {
     const pipeline: PipelineStage[] = [
       { $match: { user_id: userId, read_at: null } },
-      ...this.visibilityPipeline(userId).slice(1),
       {
-        $group: {
-          _id: {
-            channelId: '$entries.channel_id',
-            occurrenceId: '$occurrence_id',
+        $lookup: {
+          from: 'in_app_channel_entries',
+          localField: 'occurrence_id',
+          foreignField: 'occurrence_id',
+          as: 'entries',
+        },
+      },
+      {
+        $match: {
+          entries: {
+            $elemMatch: {
+              channel_id: channelId,
+              createdAt: { $gte: visibleFrom, $lte: readThroughAt },
+            },
           },
         },
       },
-      { $group: { _id: '$_id.channelId', count: { $sum: 1 } } },
+      { $project: { in_app_notification_id: 1 } },
     ];
     const rows = await this.model
-      .aggregate<{ _id: string; count: number }>(pipeline)
+      .aggregate<{ in_app_notification_id: string }>(pipeline)
       .exec();
-    return rows.map((row) => ({ channelId: row._id, count: row.count }));
+    for (let offset = 0; offset < rows.length; offset += 500) {
+      const ids = rows
+        .slice(offset, offset + 500)
+        .map((row) => row.in_app_notification_id);
+      await this.model
+        .updateMany(
+          {
+            user_id: userId,
+            read_at: null,
+            in_app_notification_id: { $in: ids },
+          },
+          { $set: { read_at: readThroughAt } },
+        )
+        .exec();
+    }
   }
 }

@@ -1,16 +1,16 @@
 import { Inject, Injectable } from '@nestjs/common';
 import {
-  IInAppNotificationRepository,
-  IInAppNotificationRepositoryToken,
+  IInAppChannelReadRepository,
+  IInAppChannelReadRepositoryToken,
 } from '@domain/ports/repositories/in-app-channel';
 
 @Injectable()
 export class GetInAppUnreadCountsUseCase {
   constructor(
-    @Inject(IInAppNotificationRepositoryToken)
-    private readonly notifications: IInAppNotificationRepository,
+    @Inject(IInAppChannelReadRepositoryToken)
+    private readonly reads: IInAppChannelReadRepository,
   ) {}
   execute(userId: string) {
-    return this.notifications.unreadCounts(userId);
+    return this.reads.unreadCounts(userId);
   }
 }

@@ -21,6 +21,7 @@ export class CreateInAppChannelUseCase {
     name: string;
     description: string | null;
     eventTypes: string[];
+    notificationsEnabled?: boolean;
     memberUserIds: string[];
     actorUserId: string;
   }) {
@@ -33,6 +34,7 @@ export class CreateInAppChannelUseCase {
       name: this.inputRules.validateName(input.name),
       description: input.description?.trim() || null,
       eventTypes,
+      notificationsEnabled: input.notificationsEnabled ?? false,
       members: memberUserIds.map((userId) => ({ userId, visibleFrom: now })),
       status: InAppChannelStatus.ACTIVE,
       createdBy: input.actorUserId,

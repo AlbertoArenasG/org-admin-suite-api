@@ -4,7 +4,9 @@
 
 `IN_APP_CHANNELS` tiene `CREATE`, `UPDATE`, `ARCHIVE`, `DELETE`, `VIEW_ALL` y `VIEW_ARCHIVED`. Crear o administrar canales requiere el permiso directo correspondiente. `VIEW_ALL` permite consultar los canales activos; `VIEW_ARCHIVED`, los archivados. La lectura ordinaria de un canal activo se autoriza por JWT y membresía, sin permiso `READ`. Quien crea un canal no se vuelve miembro automáticamente. Los permisos administrativos de lectura no generan notificaciones personales.
 
-Las capacidades auxiliares `USERS/READ_OPTIONS` e `IN_APP_EVENT_TYPES/READ_OPTIONS` se derivan de `IN_APP_CHANNELS`. El catálogo de eventos inicia vacío y vive en código. El buzón personal de notificaciones no requiere permiso de módulo; se limita a las entradas visibles por membresía actual. Las rutas se documentan en [in-app-channels-handoff.md](/Users/alberto/projects/icsacv/org-admin-suite-api/docs/frontend/in-app-channels-handoff.md:1).
+`PATCH /v1/in-app-channels/:channelId/read` requiere membresía activa para reconocer pendientes propios; `VIEW_ALL` por sí solo no autoriza esa mutación. El conteo personal de entradas es independiente de la lectura de avisos de la campanita.
+
+Las capacidades auxiliares `USERS/READ_OPTIONS` e `IN_APP_EVENT_TYPES/READ_OPTIONS` se derivan de `IN_APP_CHANNELS`. El catálogo de eventos vive en código e incluye avisos materializados de entrega al cliente y retorno del proveedor. El buzón personal de notificaciones no requiere permiso de módulo; se limita a las entradas visibles por membresía actual. Las rutas se documentan en [in-app-channels-handoff.md](/Users/alberto/projects/icsacv/org-admin-suite-api/docs/frontend/in-app-channels-handoff.md:1).
 
 ## Proposito
 
@@ -815,6 +817,8 @@ Endpoints actuales:
   - nota: lookup reutilizable de tipos activos para administración, facturación y conversión desde recolecciones; `AuxiliaryCapabilitiesGuard`.
 
 El refresh técnico `POST /v1/internal-jobs/customer-service-records/materializations/refresh` no usa permisos del backoffice: está protegido por `InternalJobsAuthGuard`.
+
+El procesamiento de avisos `POST /v1/internal-jobs/customer-service-records/notifications/process` también usa `InternalJobsAuthGuard`; publica entradas en los canales configurados, sin permiso adicional del backoffice.
 
 El `PATCH /v1/customer-service-records/:recordId` fue retirado. El contrato
 detallado de adjuntos y actualizaciones segmentadas vive en el

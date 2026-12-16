@@ -23,6 +23,7 @@ export class UpdateInAppChannelUseCase {
     name?: string;
     description?: string | null;
     eventTypes?: string[];
+    notificationsEnabled?: boolean;
     memberUserIds?: string[];
     actorUserId: string;
   }) {

@@ -360,4 +360,97 @@ export class MongooseCustomerServiceRecordWriteRepositoryImpl
     );
     return { updated: result.matchedCount > 0 };
   }
+
+  async markNotificationTriggerEvent(input: {
+    recordId: string;
+    commitment: 'CUSTOMER_DELIVERY' | 'PROVIDER_RETURN';
+    ruleId: string;
+    triggerDate: string;
+    triggeredAt: Date;
+  }): Promise<boolean> {
+    const prefix =
+      input.commitment === 'CUSTOMER_DELIVERY'
+        ? 'customer_delivery'
+        : 'provider';
+    const rulesPath = `${prefix}.notification_materialization.materialized_rules`;
+    const eventPath = `${rulesPath}.$[rule].trigger_events.$[event]`;
+    const result = await this.customerServiceRecordModel.collection.updateOne(
+      {
+        customer_service_record_id: input.recordId,
+        status: 'ACTIVE',
+        operational_status: { $in: ['PENDING', 'IN_PROGRESS'] },
+        [rulesPath]: {
+          $elemMatch: {
+            source_rule_id: input.ruleId,
+            trigger_events: {
+              $elemMatch: {
+                trigger_date: input.triggerDate,
+                status: 'PENDING',
+              },
+            },
+          },
+        },
+      },
+      {
+        $set: {
+          [`${eventPath}.status`]: 'TRIGGERED',
+          [`${eventPath}.triggered_at`]: input.triggeredAt,
+          [`${eventPath}.failure_reason`]: null,
+          [`${rulesPath}.$[rule].last_triggered_at`]: input.triggeredAt,
+          [`${prefix}.notification_materialization.last_triggered_at`]:
+            input.triggeredAt,
+        },
+      },
+      {
+        arrayFilters: [
+          { 'rule.source_rule_id': input.ruleId },
+          {
+            'event.trigger_date': input.triggerDate,
+            'event.status': 'PENDING',
+          },
+        ],
+        session: this.transactionContext.getSession() ?? undefined,
+      },
+    );
+    return result.modifiedCount > 0;
+  }
+
+  async refreshNotificationNextTriggerDate(
+    recordId: string,
+    commitment: 'CUSTOMER_DELIVERY' | 'PROVIDER_RETURN',
+  ): Promise<void> {
+    const prefix =
+      commitment === 'CUSTOMER_DELIVERY' ? 'customer_delivery' : 'provider';
+    const path = `${prefix}.notification_materialization`;
+    const document = await this.customerServiceRecordModel
+      .findOne({ customer_service_record_id: recordId })
+      .select(path)
+      .lean()
+      .exec();
+    const materialization =
+      commitment === 'CUSTOMER_DELIVERY'
+        ? document?.customer_delivery?.notification_materialization
+        : document?.provider?.notification_materialization;
+    if (!materialization) return;
+    const nextTriggerDate =
+      (materialization?.materialized_rules ?? [])
+        .flatMap((rule) => rule.trigger_events)
+        .filter((event) => event.status === 'PENDING')
+        .map((event) => event.trigger_date)
+        .sort()[0] ?? null;
+    await this.customerServiceRecordModel.collection.updateOne(
+      {
+        customer_service_record_id: recordId,
+        [`${path}.last_triggered_at`]:
+          materialization.last_triggered_at ?? null,
+        [`${path}.last_materialized_at`]: materialization.last_materialized_at,
+      },
+      {
+        $set: {
+          [`${path}.next_trigger_date`]: nextTriggerDate,
+        },
+      },
+      { session: this.transactionContext.getSession() ?? undefined },
+    );
+  }
 }

@@ -10,6 +10,10 @@ export const configSchemas = [
     schema: schemas.InAppChannelEntrySchema,
   },
   {
+    name: schemas.InAppChannelReadDocument.name,
+    schema: schemas.InAppChannelReadSchema,
+  },
+  {
     name: schemas.InAppNotificationDocument.name,
     schema: schemas.InAppNotificationSchema,
   },

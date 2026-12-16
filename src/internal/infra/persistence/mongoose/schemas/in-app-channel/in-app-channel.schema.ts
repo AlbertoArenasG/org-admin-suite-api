@@ -10,6 +10,7 @@ export class InAppChannelDocument extends Document {
   @Prop({ type: String, required: true }) name: string;
   @Prop({ type: String, default: null }) description: string | null;
   @Prop({ type: [String], default: [] }) event_types: string[];
+  @Prop({ type: Boolean, default: false }) notifications_enabled: boolean;
   @Prop({ type: [{ user_id: String, visible_from: Date }], default: [] })
   members: Array<{ user_id: string; visible_from: Date }>;
   @Prop({

@@ -13,6 +13,7 @@ export class InAppChannelPresenter {
       name: item.name,
       description: item.description,
       event_types: item.eventTypes,
+      notifications_enabled: item.notificationsEnabled,
       status: item.status,
       members: item.members.map((member) => ({
         user_id: member.userId,

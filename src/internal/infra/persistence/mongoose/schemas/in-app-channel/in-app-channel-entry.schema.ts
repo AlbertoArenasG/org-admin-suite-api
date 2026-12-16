@@ -37,3 +37,4 @@ InAppChannelEntrySchema.index(
   { unique: true },
 );
 InAppChannelEntrySchema.index({ channel_id: 1, createdAt: -1 });
+InAppChannelEntrySchema.index({ occurrence_id: 1 });

@@ -29,6 +29,7 @@ import {
   CreateInAppChannelCommand,
   UpdateInAppChannelCommand,
   ChangeInAppChannelStatusCommand,
+  ReadInAppChannelCommand,
 } from '@infra/cqrs/commands/in-app-channel/in-app-channel.commands';
 import {
   ListInAppChannelsQuery,
@@ -73,6 +74,7 @@ export class InAppChannelController {
         name: body.name,
         description: body.description ?? null,
         eventTypes: body.event_types,
+        notificationsEnabled: body.notifications_enabled,
         memberUserIds: body.member_user_ids,
         actorUserId: actor.userId,
       }),
@@ -189,6 +191,22 @@ export class InAppChannelController {
     );
   }
 
+  @Patch(':channelId/read')
+  @UseGuards(JwtAuthGuard)
+  @HttpCode(HttpStatus.OK)
+  async readChannel(
+    @CurrentUser() actor: AuthenticatedUserContextDto,
+    @Param('channelId') channelId: string,
+  ) {
+    const result = await this.commands.execute(
+      new ReadInAppChannelCommand(channelId, actor),
+    );
+    return this.response({
+      channel_id: result.channelId,
+      read_at: result.readAt,
+    });
+  }
+
   @Patch(':channelId')
   @UseGuards(JwtAuthGuard, PermissionsGuard)
   @RequirePermission('in_app_channels', 'UPDATE')
@@ -204,6 +222,7 @@ export class InAppChannelController {
         name: body.name?.trim(),
         description: body.description,
         eventTypes: body.event_types,
+        notificationsEnabled: body.notifications_enabled,
         memberUserIds: body.member_user_ids,
         actorUserId: actor.userId,
       }),

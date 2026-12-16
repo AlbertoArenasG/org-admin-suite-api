@@ -8,10 +8,6 @@ export interface IInAppNotificationRepository {
     createdAt: Date,
   ): Promise<InAppNotification>;
   findById(notificationId: string): Promise<InAppNotification | null>;
-  findByOccurrences(
-    userId: string,
-    occurrenceIds: string[],
-  ): Promise<InAppNotification[]>;
   listVisible(
     userId: string,
     page: number,
@@ -22,9 +18,12 @@ export interface IInAppNotificationRepository {
     userId: string,
     readAt: Date,
   ): Promise<InAppNotification | null>;
-  unreadCounts(
+  markReadForChannel(
     userId: string,
-  ): Promise<Array<{ channelId: string; count: number }>>;
+    channelId: string,
+    visibleFrom: Date,
+    readThroughAt: Date,
+  ): Promise<void>;
 }
 export const IInAppNotificationRepositoryToken = Symbol(
   'IInAppNotificationRepository',

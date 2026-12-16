@@ -17,6 +17,7 @@ export interface InAppChannelProps {
   name: string;
   description: string | null;
   eventTypes: string[];
+  notificationsEnabled: boolean;
   members: InAppChannelMember[];
   status: InAppChannelStatus;
   createdBy: string;
@@ -41,6 +42,9 @@ export class InAppChannel extends Entity<InAppChannelProps> {
   }
   get eventTypes() {
     return [...this.props.eventTypes];
+  }
+  get notificationsEnabled() {
+    return this.props.notificationsEnabled;
   }
   get members() {
     return this.props.members.map((item) => ({ ...item }));
@@ -69,6 +73,7 @@ export class InAppChannel extends Entity<InAppChannelProps> {
       name?: string;
       description?: string | null;
       eventTypes?: string[];
+      notificationsEnabled?: boolean;
       memberUserIds?: string[];
     },
     actorUserId: string,
@@ -79,6 +84,8 @@ export class InAppChannel extends Entity<InAppChannelProps> {
       this.props.description = input.description;
     if (input.eventTypes !== undefined)
       this.props.eventTypes = [...input.eventTypes];
+    if (input.notificationsEnabled !== undefined)
+      this.props.notificationsEnabled = input.notificationsEnabled;
     if (input.memberUserIds !== undefined) {
       this.props.members = input.memberUserIds.map((userId) => ({
         userId,

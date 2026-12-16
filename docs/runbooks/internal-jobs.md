@@ -91,6 +91,30 @@ El proceso termina cuando `data.next_cursor` es `null`. La respuesta expone
 `processed_records`, los cinco conteos bajo `materializations` y `duration_ms`.
 Conserva el mismo contrato de recuperación, cursor y lock descrito arriba.
 
+## Customer Service Record In-App Notification Events
+
+Endpoint: `POST /v1/internal-jobs/customer-service-records/notifications/process`.
+Requiere `INTERNAL_JOBS_TOKEN`. Cada llamada procesa hasta 100 registros
+operativos con eventos materializados pendientes cuya fecha sea hoy o anterior
+en Ciudad de México. Publica entradas en canales activos configurados para
+`CUSTOMER_SERVICE_RECORD_CUSTOMER_DELIVERY_DUE` o
+`CUSTOMER_SERVICE_RECORD_PROVIDER_RETURN_DUE`. La campanita se alimenta solo
+cuando `notifications_enabled` está activado en el canal. No envía correo.
+
+```bash
+curl --request POST "$API_URL/v1/internal-jobs/customer-service-records/notifications/process" \
+  --header "Authorization: Bearer $INTERNAL_JOBS_TOKEN" \
+  --header 'Content-Type: application/json' \
+  --data '{}'
+```
+
+Continuar con `{"cursor":"<data.next_cursor>"}` hasta recibir `null`.
+La respuesta devuelve `processed_records`, `triggered_events`,
+`published_entries`, `next_cursor` y `duration_ms`. Repetir una llamada no
+duplica entradas porque cada ocurrencia tiene una clave estable. No añade
+permisos del backoffice. Si no hay un canal activo para un tipo, sus eventos
+permanecen pendientes y podrán procesarse en una ejecución posterior.
+
 ## Billing Invoice Overdue Refresh
 
 Endpoint:

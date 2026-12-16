@@ -115,6 +115,7 @@ export interface FindOperationalCustomerServiceRecordsParams {
   statusPolicyId?: string | null;
   notificationPolicyId?: string | null;
   commitment?: 'CUSTOMER_DELIVERY' | 'PROVIDER_RETURN' | null;
+  notificationDueThrough?: string;
 }
 
 export interface ICustomerServiceRecordReadRepository {

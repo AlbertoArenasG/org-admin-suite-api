@@ -582,6 +582,18 @@ CustomerServiceRecordSchema.index({
 });
 CustomerServiceRecordSchema.index({
   status: 1,
+  operational_status: 1,
+  'customer_delivery.notification_materialization.next_trigger_date': 1,
+  createdAt: 1,
+});
+CustomerServiceRecordSchema.index({
+  status: 1,
+  operational_status: 1,
+  'provider.notification_materialization.next_trigger_date': 1,
+  createdAt: 1,
+});
+CustomerServiceRecordSchema.index({
+  status: 1,
   service_type_code: 1,
   createdAt: -1,
 });

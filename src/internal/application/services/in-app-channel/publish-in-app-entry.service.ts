@@ -68,6 +68,7 @@ export class PublishInAppEntryService {
         }),
       );
       entryIds.push(entry.id);
+      if (!channel.notificationsEnabled) continue;
       for (const member of channel.members) {
         if (entry.createdAt < member.visibleFrom) continue;
         await this.notifications.upsertEntry(

@@ -1,6 +1,7 @@
 import {
   IsArray,
   IsOptional,
+  IsBoolean,
   IsString,
   MaxLength,
   MinLength,
@@ -12,6 +13,7 @@ export class CreateInAppChannelRequestDto {
   @IsOptional() @IsString() @MaxLength(1000) description?: string | null;
   @IsArray() @IsString({ each: true }) event_types: string[];
   @IsArray() @IsString({ each: true }) member_user_ids: string[];
+  @IsOptional() @IsBoolean() notifications_enabled?: boolean;
 }
 
 export class UpdateInAppChannelRequestDto {
@@ -19,6 +21,7 @@ export class UpdateInAppChannelRequestDto {
   @IsOptional() @IsString() @MaxLength(1000) description?: string | null;
   @IsOptional() @IsArray() @IsString({ each: true }) event_types?: string[];
   @IsOptional() @IsArray() @IsString({ each: true }) member_user_ids?: string[];
+  @IsOptional() @IsBoolean() notifications_enabled?: boolean;
 }
 
 export class ListInAppItemsRequestDto extends PaginationRequestDto {}
