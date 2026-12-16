@@ -63,7 +63,6 @@ export class MongooseInAppChannelRepository implements IInAppChannelRepository {
         },
         {
           $set: {
-            name: channel.name,
             description: channel.description,
             event_types: channel.eventTypes,
             notifications_enabled: channel.notificationsEnabled,
@@ -88,6 +87,14 @@ export class MongooseInAppChannelRepository implements IInAppChannelRepository {
       .findOne({ in_app_channel_id: channelId })
       .exec();
     return doc ? this.toDomain(doc) : null;
+  }
+
+  async findByIds(channelIds: string[]): Promise<InAppChannel[]> {
+    if (channelIds.length === 0) return [];
+    const docs = await this.model
+      .find({ in_app_channel_id: { $in: channelIds } })
+      .exec();
+    return docs.map((doc) => this.toDomain(doc));
   }
 
   async list(input: {

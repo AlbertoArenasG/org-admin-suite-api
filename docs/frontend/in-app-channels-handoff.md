@@ -1,6 +1,6 @@
 # Canales dentro de la aplicación: contrato de backend
 
-Estado: backend implementado, seed de roles aplicado y validación manual de su alcance confirmada por el usuario. El frontend está fuera de esta entrega.
+Estado: backend base y ampliación de navegación implementados y validados por el usuario. El frontend está fuera de esta entrega.
 
 ## Opciones transversales
 
@@ -17,7 +17,7 @@ El catálogo `IN_APP_CHANNELS` expone `CREATE`, `UPDATE`, `ARCHIVE`, `DELETE`, `
 | Ruta | Acceso | Contrato |
 | --- | --- | --- |
 | `POST /v1/in-app-channels` | `CREATE` | `{name, description?, event_types: [], member_user_ids: [], notifications_enabled?: false}`; devuelve canal |
-| `PATCH /v1/in-app-channels/:channelId` | `UPDATE` | campos editables opcionales, incluido `notifications_enabled`; `member_user_ids` sustituye la lista |
+| `PATCH /v1/in-app-channels/:channelId` | `UPDATE` | `description`, `event_types`, `member_user_ids` y `notifications_enabled` opcionales; `name` es inmutable y se rechaza |
 | `POST /v1/in-app-channels/:channelId/archive` | `ARCHIVE` | archiva canal activo |
 | `POST /v1/in-app-channels/:channelId/reactivate` | `ARCHIVE` | reactiva canal archivado |
 | `DELETE /v1/in-app-channels/:channelId` | `DELETE` | soft delete |
@@ -25,16 +25,23 @@ El catálogo `IN_APP_CHANNELS` expone `CREATE`, `UPDATE`, `ARCHIVE`, `DELETE`, `
 | `GET /v1/in-app-channels/all` | `VIEW_ALL` | todos los activos; `page`, `limit` |
 | `GET /v1/in-app-channels/archived` | `VIEW_ARCHIVED` | todos los archivados; `page`, `limit` |
 | `GET /v1/in-app-channels/:channelId/entries` | miembro, `VIEW_ALL` o `VIEW_ARCHIVED` según estado | entradas con `read_at` personal; `page`, `limit` |
+| `GET /v1/in-app-channels/:channelId/entries/window` | mismo acceso de lectura | ventana cronológica para scroll continuo; `limit`, `anchor_entry_id`, `older_than` o `newer_than` |
 | `GET /v1/in-app-channels/unread-counts` | JWT | `[{channel_id, count}]` para membresías activas |
 | `PATCH /v1/in-app-channels/:channelId/read` | JWT + miembro de canal activo | reconoce todas las entradas actuales del canal; devuelve `{channel_id, read_at}` |
 
 `visible_from` se guarda en UTC al agregar cada miembro. Quitar un miembro revoca su lectura; al reingresar, solo ve entradas desde el nuevo `visible_from`. Los miembros retenidos conservan su fecha. Un canal puede tener cero miembros y cero tipos de evento.
+
+El nombre se fija al crear el canal. Se permiten canales distintos con el mismo nombre; la identidad, las rutas y los enlaces usan siempre IDs, nunca el nombre. `PATCH` con `name` no modifica el canal y responde 400.
+
+La ventana acepta `limit` de 1 a 100 (predeterminado 20) y como máximo un cursor. Sin cursor entrega las últimas entradas. `anchor_entry_id` entrega hasta `limit` anteriores, la entrada elegida y hasta `limit` posteriores. `older_than`/`newer_than` entregan hasta `limit` anteriores/posteriores, sin repetir el cursor. La respuesta `data` tiene `{entries, target_entry_id, older_cursor, newer_cursor, has_older, has_newer}`. `entries` va en orden cronológico y conserva el formato de entrada, incluido `read_at`. El frontend abre el canal con `anchor_entry_id`, resalta `target_entry_id` y precarga ambos bordes usando los cursores; no calcula páginas. Un cursor ajeno, invisible o inexistente devuelve 404. El GET no marca lecturas.
 
 `notifications_enabled` se devuelve siempre. Su valor predeterminado es `false`: la publicación de entradas no genera avisos en la campanita salvo que la opción esté activada en ese canal. Si una ocurrencia llega a varios canales activados, se conserva un único aviso por usuario.
 
 El frontend debe llamar `PATCH .../read` al abrir un canal. `GET .../entries` no marca lectura. El conteo y el `read_at` de las entradas dependen de la lectura personal del canal, independientemente de la campanita. Leer un canal deja intacto el pendiente de otros canales aunque compartan una ocurrencia. El permiso `VIEW_ALL` sin membresía permite consultar, pero no marcar la lectura personal.
 
 ## Bandeja personal
+
+Cada entrada visible de un aviso añade `channel_name`; la interfaz muestra ese nombre, pero arma el enlace con `channel_id` e `id` de entrada, aunque varios canales tengan el mismo nombre.
 
 `GET /v1/in-app-notifications?page=1&limit=20` devuelve una notificación por ocurrencia visible, con `entries` de los canales donde el usuario sigue siendo miembro. `PATCH /v1/in-app-notifications/:notificationId/read` marca únicamente el aviso de la campanita; no modifica los pendientes de canales. Al abrir un canal mediante `PATCH .../read`, los avisos correspondientes a sus ocurrencias visibles quedan leídos. `read_at` y `created_at` están en UTC. Al perder membresía, la bandeja y los conteos dejan de mostrar esas entradas.
 

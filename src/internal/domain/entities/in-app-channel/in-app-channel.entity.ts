@@ -70,7 +70,6 @@ export class InAppChannel extends Entity<InAppChannelProps> {
 
   update(
     input: {
-      name?: string;
       description?: string | null;
       eventTypes?: string[];
       notificationsEnabled?: boolean;
@@ -79,7 +78,6 @@ export class InAppChannel extends Entity<InAppChannelProps> {
     actorUserId: string,
     now: Date,
   ) {
-    if (input.name !== undefined) this.props.name = input.name;
     if (input.description !== undefined)
       this.props.description = input.description;
     if (input.eventTypes !== undefined)

@@ -47,7 +47,10 @@ export class InAppNotificationController {
       .withData(
         result.items.map(({ notification, entries }) => ({
           ...this.presenter.notification(notification),
-          entries: entries.map((entry) => this.presenter.entry(entry)),
+          entries: entries.map(({ entry, channelName }) => ({
+            ...this.presenter.entry(entry),
+            channel_name: channelName,
+          })),
         })),
       )
       .withPagination(result.page, result.perPage, result.total)

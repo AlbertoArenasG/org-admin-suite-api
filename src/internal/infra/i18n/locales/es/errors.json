@@ -96,6 +96,7 @@
     "CUSTOMER_SERVICE_RECORD": "No se encontró el registro de servicio",
     "BILLING_RECORD_ARCHIVE": "No se encontró la factura archivada",
     "IN_APP_CHANNEL": "No se encontró el canal",
+    "IN_APP_CHANNEL_ENTRY": "No se encontró la entrada del canal",
     "IN_APP_NOTIFICATION": "No se encontró la notificación"
   }
 }

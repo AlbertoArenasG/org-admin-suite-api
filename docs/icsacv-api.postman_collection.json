@@ -18955,7 +18955,52 @@
                 }
               ]
             },
-            "description": "JWT + membresía, VIEW_ALL o VIEW_ARCHIVED según estado. read_at corresponde a la lectura personal del canal. Este GET no marca entradas como leídas."
+            "description": "JWT + membresía, VIEW_ALL o VIEW_ARCHIVED según estado. read_at corresponde a la lectura personal del canal. Este GET no marca entradas como leídas. Para scroll continuo y salto a una entrada usar Entries Window."
+          },
+          "response": []
+        },
+        {
+          "name": "Entries Window",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{ADMIN_AUTH_TOKEN}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "x-user-lang",
+                "value": "es"
+              }
+            ],
+            "url": {
+              "raw": "{{HOST}}/v1/in-app-channels/{{IN_APP_CHANNEL_ID}}/entries/window?limit=20&anchor_entry_id={{IN_APP_CHANNEL_ENTRY_ID}}",
+              "host": [
+                "{{HOST}}"
+              ],
+              "path": [
+                "v1",
+                "in-app-channels",
+                "{{IN_APP_CHANNEL_ID}}",
+                "entries",
+                "window"
+              ],
+              "query": [
+                {
+                  "key": "limit",
+                  "value": "20"
+                },
+                {
+                  "key": "anchor_entry_id",
+                  "value": "{{IN_APP_CHANNEL_ENTRY_ID}}"
+                }
+              ]
+            },
+            "description": "JWT y acceso de lectura al canal. Usar solo un cursor: anchor_entry_id para centrar, older_than o newer_than para continuar; omitirlos para el tramo reciente. Devuelve data {entries,target_entry_id,older_cursor,newer_cursor,has_older,has_newer}. 400 cursores incompatibles, 403 sin acceso, 404 cursor no visible. No marca lectura."
           },
           "response": []
         },
@@ -19018,10 +19063,10 @@
                 "{{IN_APP_CHANNEL_ID}}"
               ]
             },
-            "description": "IN_APP_CHANNELS/UPDATE. member_user_ids reemplaza la lista. notifications_enabled es opcional; omitirlo conserva el valor actual.",
+            "description": "IN_APP_CHANNELS/UPDATE. member_user_ids reemplaza la lista. notifications_enabled es opcional; omitirlo conserva el valor actual. name es inmutable: enviarlo devuelve 400.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"Facturación\",\n  \"member_user_ids\": [],\n  \"notifications_enabled\": false\n}",
+              "raw": "{\n  \"description\": \"Avisos de facturación\",\n  \"member_user_ids\": [],\n  \"notifications_enabled\": false\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -19175,7 +19220,7 @@
                 }
               ]
             },
-            "description": "JWT; solo ocurrencias visibles por membresía actual."
+            "description": "JWT; solo ocurrencias visibles por membresía actual. Cada entries[] incluye channel_name, channel_id e id de entrada para el enlace. No aparecen canales archivados."
           },
           "response": []
         },

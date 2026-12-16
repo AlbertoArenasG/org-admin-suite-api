@@ -7,7 +7,7 @@ export class InAppChannelDocument extends Document {
   @Prop({ type: String, required: true, unique: true, immutable: true })
   in_app_channel_id: string;
 
-  @Prop({ type: String, required: true }) name: string;
+  @Prop({ type: String, required: true, immutable: true }) name: string;
   @Prop({ type: String, default: null }) description: string | null;
   @Prop({ type: [String], default: [] }) event_types: string[];
   @Prop({ type: Boolean, default: false }) notifications_enabled: boolean;

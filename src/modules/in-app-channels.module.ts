@@ -12,6 +12,7 @@ import { ChangeInAppChannelStatusUseCase } from '@application/use-cases/in-app-c
 import { InAppChannelInputService } from '@application/use-cases/in-app-channel/in-app-channel-input.service';
 import { ListInAppChannelsUseCase } from '@application/use-cases/in-app-channel/list-in-app-channels.use-case';
 import { ListInAppEntriesUseCase } from '@application/use-cases/in-app-channel/list-in-app-entries.use-case';
+import { ListInAppEntryWindowUseCase } from '@application/use-cases/in-app-channel/list-in-app-entry-window.use-case';
 import { ListInAppNotificationsUseCase } from '@application/use-cases/in-app-channel/list-in-app-notifications.use-case';
 import { ReadInAppNotificationUseCase } from '@application/use-cases/in-app-channel/read-in-app-notification.use-case';
 import { ReadInAppChannelUseCase } from '@application/use-cases/in-app-channel/read-in-app-channel.use-case';
@@ -36,6 +37,7 @@ import {
 import {
   ListInAppChannelsHandler,
   ListInAppEntriesHandler,
+  ListInAppEntryWindowHandler,
   ListInAppNotificationsHandler,
   GetInAppUnreadCountsHandler,
 } from '@infra/cqrs/queries/in-app-channel/in-app-channel.queries';
@@ -68,6 +70,7 @@ import {
     ChangeInAppChannelStatusUseCase,
     ListInAppChannelsUseCase,
     ListInAppEntriesUseCase,
+    ListInAppEntryWindowUseCase,
     ListInAppNotificationsUseCase,
     ReadInAppNotificationUseCase,
     ReadInAppChannelUseCase,
@@ -77,6 +80,7 @@ import {
     ChangeInAppChannelStatusHandler,
     ListInAppChannelsHandler,
     ListInAppEntriesHandler,
+    ListInAppEntryWindowHandler,
     ListInAppNotificationsHandler,
     ReadInAppNotificationHandler,
     ReadInAppChannelHandler,

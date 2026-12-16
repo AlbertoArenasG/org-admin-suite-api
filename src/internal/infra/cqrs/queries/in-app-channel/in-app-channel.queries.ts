@@ -2,6 +2,7 @@ import { IQueryHandler, QueryHandler } from '@nestjs/cqrs';
 import { AuthenticatedUserContextDto } from '@application/dto';
 import { ListInAppChannelsUseCase } from '@application/use-cases/in-app-channel/list-in-app-channels.use-case';
 import { ListInAppEntriesUseCase } from '@application/use-cases/in-app-channel/list-in-app-entries.use-case';
+import { ListInAppEntryWindowUseCase } from '@application/use-cases/in-app-channel/list-in-app-entry-window.use-case';
 import { ListInAppNotificationsUseCase } from '@application/use-cases/in-app-channel/list-in-app-notifications.use-case';
 import { GetInAppUnreadCountsUseCase } from '@application/use-cases/in-app-channel/get-in-app-unread-counts.use-case';
 import { BaseQueryHandler } from '@infra/cqrs/base-query.handler';
@@ -54,6 +55,29 @@ export class ListInAppNotificationsQuery {
       ListInAppNotificationsUseCase['execute']
     >[0],
   ) {}
+}
+
+export class ListInAppEntryWindowQuery {
+  constructor(
+    public readonly input: Parameters<
+      ListInAppEntryWindowUseCase['execute']
+    >[0],
+  ) {}
+}
+@QueryHandler(ListInAppEntryWindowQuery)
+export class ListInAppEntryWindowHandler
+  extends BaseQueryHandler<
+    ListInAppEntryWindowQuery,
+    Awaited<ReturnType<ListInAppEntryWindowUseCase['execute']>>
+  >
+  implements IQueryHandler<ListInAppEntryWindowQuery>
+{
+  constructor(private readonly useCase: ListInAppEntryWindowUseCase) {
+    super();
+  }
+  execute(query: ListInAppEntryWindowQuery) {
+    return this.run(query, () => this.useCase.execute(query.input));
+  }
 }
 @QueryHandler(ListInAppNotificationsQuery)
 export class ListInAppNotificationsHandler

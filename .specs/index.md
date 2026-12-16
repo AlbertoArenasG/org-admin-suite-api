@@ -1,5 +1,6 @@
 # Specs Index
 
+- [in-app-channel-navigation](./2026/2026-12/2026-12-16_0020_in-app-channel-navigation/00-definition.md) - Completada; implementación, documentación y validación manual confirmada por el usuario
 - [in-app-channel-reading-and-alerts](./2026/2026-12/2026-12-15_1650_in-app-channel-reading-and-alerts/00-definition.md) - Completada; implementación, documentación y validación manual confirmada por el usuario
 
 - [in-app-channels](./2026/2026-12/2026-12-15_1340_in-app-channels/00-definition.md) - Completada; backend, seed de roles y validación manual de su alcance confirmados

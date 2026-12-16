@@ -20,7 +20,6 @@ export class UpdateInAppChannelUseCase {
 
   async execute(input: {
     channelId: string;
-    name?: string;
     description?: string | null;
     eventTypes?: string[];
     notificationsEnabled?: boolean;
@@ -37,16 +36,7 @@ export class UpdateInAppChannelUseCase {
     if (input.eventTypes) this.inputRules.validateEventTypes(input.eventTypes);
     if (input.memberUserIds)
       await this.inputRules.validateMembers(input.memberUserIds);
-    channel.update(
-      {
-        ...input,
-        ...(input.name === undefined
-          ? {}
-          : { name: this.inputRules.validateName(input.name) }),
-      },
-      input.actorUserId,
-      new Date(),
-    );
+    channel.update(input, input.actorUserId, new Date());
     return this.channels.save(channel);
   }
 }

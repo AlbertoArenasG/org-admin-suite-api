@@ -96,6 +96,7 @@
     "CUSTOMER_SERVICE_RECORD": "Customer service record not found",
     "BILLING_RECORD_ARCHIVE": "Archived invoice not found",
     "IN_APP_CHANNEL": "Channel not found",
+    "IN_APP_CHANNEL_ENTRY": "Channel entry not found",
     "IN_APP_NOTIFICATION": "Notification not found"
   }
 }

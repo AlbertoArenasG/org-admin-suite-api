@@ -23,6 +23,7 @@ import {
   CreateInAppChannelRequestDto,
   UpdateInAppChannelRequestDto,
   ListInAppItemsRequestDto,
+  ListInAppEntryWindowRequestDto,
 } from '@infra/api/dto/in-app-channel/in-app-channel.request.dto';
 import { InAppChannelPresenter } from '@infra/api/presenters/in-app-channel/in-app-channel.presenter';
 import {
@@ -34,6 +35,7 @@ import {
 import {
   ListInAppChannelsQuery,
   ListInAppEntriesQuery,
+  ListInAppEntryWindowQuery,
   GetInAppUnreadCountsQuery,
 } from '@infra/cqrs/queries/in-app-channel/in-app-channel.queries';
 
@@ -191,6 +193,34 @@ export class InAppChannelController {
     );
   }
 
+  @Get(':channelId/entries/window')
+  @UseGuards(JwtAuthGuard, InAppChannelAccessGuard)
+  @HttpCode(HttpStatus.OK)
+  async entryWindow(
+    @CurrentUser() actor: AuthenticatedUserContextDto,
+    @Param('channelId') channelId: string,
+    @Query() query: ListInAppEntryWindowRequestDto,
+  ) {
+    const result = await this.queries.execute(
+      new ListInAppEntryWindowQuery({
+        channelId,
+        actor,
+        ...query.getCursor(),
+      }),
+    );
+    return this.response({
+      entries: result.entries.map(({ entry, readAt }) => ({
+        ...this.presenter.entry(entry),
+        read_at: readAt,
+      })),
+      target_entry_id: result.targetEntryId,
+      older_cursor: result.olderCursor,
+      newer_cursor: result.newerCursor,
+      has_older: result.hasOlder,
+      has_newer: result.hasNewer,
+    });
+  }
+
   @Patch(':channelId/read')
   @UseGuards(JwtAuthGuard)
   @HttpCode(HttpStatus.OK)
@@ -219,7 +249,6 @@ export class InAppChannelController {
     const item = await this.commands.execute(
       new UpdateInAppChannelCommand({
         channelId,
-        name: body.name?.trim(),
         description: body.description,
         eventTypes: body.event_types,
         notificationsEnabled: body.notifications_enabled,
